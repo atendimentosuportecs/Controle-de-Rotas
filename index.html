@@ -5,7 +5,10 @@
     <title>Controle de Rotas</title>
 <link rel="icon" type="image/png" href="/Controle-de-Rotas/favicon.png?v=3">
 </head>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Controle de Rotas</title>
+<link rel="icon" type="image/png" href="/Controle-de-Rotas/favicon.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f6f7;--surf:#fff;--ink:#14323a;--mut:#5d7279;--line:#d5dfe2;--acc:#1b6f66;--acc-ink:#fff;--prev:#dbe8f8;--prev-ink:#1d4a7c;--real:#dbefe1;--real-ink:#1d5a33;--bad:#a3331f;
@@ -195,7 +198,7 @@ th.p{background:#bfc6cf;color:#222a33}th.r{background:#dde1e6;color:#222a33}
 <button class="mb" data-t="dsh" aria-selected="false">Dashboard</button>
 <button class="mb" data-t="cad" aria-selected="false">Cadastros</button>
 </nav>
-<div class="me"><label>Mês<input type="month" id="mes"></label><span><b>Letícia Mendes</b><span id="cloudStatus">Conectando ao banco…</span><button id="logoutBtn" class="btn ghost sm" type="button">Sair</button></span></div></header>
+<div class="me"><label>Mês<input type="month" id="mes"></label><span><b id="userDisplay">Usuário</b><span id="cloudStatus">Conectando ao banco…</span><button id="logoutBtn" class="btn ghost sm" type="button">Sair</button></span></div></header>
 <div class="wrap">
 
 <section id="rot">
@@ -318,7 +321,16 @@ async function syncColabsCloud(){
   }
 }
 async function saveCloud(){if(!cloudReady)return;try{await syncColabsCloud();const {error}=await sb.from('controle_rotas').upsert({id:1,dados:S,atualizado_em:new Date().toISOString()},{onConflict:'id'});if(error)throw error;$('cloudStatus').textContent='Sincronizado com o banco';}catch(e){$('cloudStatus').textContent='Falha ao sincronizar: '+(e.message||'verifique a conexão');console.error(e)}}
-async function startApp(){const {data:{session}}=await sb.auth.getSession();if(!session){$('authGate').style.display='flex';return} $('authGate').style.display='none';$('authEmail').value=session.user.email||'';try{const {data,error}=await sb.from('controle_rotas').select('dados').eq('id',1).maybeSingle();if(error)throw error;if(data&&data.dados&&Object.keys(data.dados).length){S=data.dados;S.colabs=S.colabs||Object.keys(P).map(n=>({nome:n,cc:P[n]}));S.zonas=S.zonas||ZONAS;S.pous=S.pous||POUS;S.ent=S.ent||{};S.rotas=S.rotas||[];S.tar&&Object.assign(T,S.tar);if(S.al)AL=S.al;syncP();localStorage.setItem('rotas-v3',JSON.stringify(S));}else{const {error:saveError}=await sb.from('controle_rotas').upsert({id:1,dados:S,atualizado_em:new Date().toISOString()},{onConflict:'id'});if(saveError)throw saveError;}await syncColabsCloud();cloudReady=true;$('cloudStatus').textContent='Conectado · '+session.user.email;draw();}catch(e){$('cloudStatus').textContent='Erro ao carregar banco: '+e.message;console.error(e)}}
+function nomeUsuarioLogado(user){
+  const meta=user?.user_metadata||{};
+  const nome=meta.nome_completo||meta.full_name||meta.name||meta.nome||meta.display_name;
+  if(nome&&String(nome).trim())return String(nome).trim();
+  const email=String(user?.email||'').toLowerCase();
+  if(email.includes('sindel'))return 'Sindel Vitória';
+  const parte=email.split('@')[0]||'Usuário';
+  return parte.replace(/[._-]+/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase());
+}
+async function startApp(){const {data:{session}}=await sb.auth.getSession();if(!session){$('authGate').style.display='flex';return} $('authGate').style.display='none';$('authEmail').value=session.user.email||'';$('userDisplay').textContent=nomeUsuarioLogado(session.user);try{const {data,error}=await sb.from('controle_rotas').select('dados').eq('id',1).maybeSingle();if(error)throw error;if(data&&data.dados&&Object.keys(data.dados).length){S=data.dados;S.colabs=S.colabs||Object.keys(P).map(n=>({nome:n,cc:P[n]}));S.zonas=S.zonas||ZONAS;S.pous=S.pous||POUS;S.ent=S.ent||{};S.rotas=S.rotas||[];S.tar&&Object.assign(T,S.tar);if(S.al)AL=S.al;syncP();localStorage.setItem('rotas-v3',JSON.stringify(S));}else{const {error:saveError}=await sb.from('controle_rotas').upsert({id:1,dados:S,atualizado_em:new Date().toISOString()},{onConflict:'id'});if(saveError)throw saveError;}await syncColabsCloud();cloudReady=true;$('cloudStatus').textContent='Conectado · '+session.user.email;draw();}catch(e){$('cloudStatus').textContent='Erro ao carregar banco: '+e.message;console.error(e)}}
 $('togglePassword').addEventListener('click',()=>{const input=$('authPassword');const show=input.type==='password';input.type=show?'text':'password';$('togglePassword').setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');$('togglePassword').setAttribute('title',show?'Ocultar senha':'Mostrar senha');$('togglePassword').setAttribute('aria-pressed',String(show));$('togglePassword').innerHTML=show?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0112 5c6.4 0 10 7 10 7a16 16 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 004-.8"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';});
 $('authForm').addEventListener('submit',async e=>{e.preventDefault();$('authMsg').textContent='Entrando…';const {error}=await sb.auth.signInWithPassword({email:$('authEmail').value.trim(),password:$('authPassword').value});if(error){$('authMsg').textContent='Não foi possível entrar: '+error.message;return}await startApp()});
 $('logoutBtn').addEventListener('click',async()=>{cloudReady=false;await sb.auth.signOut();$('authGate').style.display='flex';$('authMsg').textContent='Você saiu do sistema.'});
