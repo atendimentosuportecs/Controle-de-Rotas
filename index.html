@@ -330,14 +330,14 @@ const night=r=>r.tipo==='pernoite';
 const semCusto=r=>['manha','tarde'].includes(r.turno)||((r.destino||'').split(',').filter(Boolean).length>0&&(r.destino||'').split(',').every(x=>x.trim().toLowerCase()==='sobral'));
 const alimRate=p=>p.alimVal===''||p.alimVal==null?AL:num(p.alimVal);
 const rate=(r,p)=>T[r.regiao][p.quarto]??T[r.regiao].dupla;const dt=r=>D(r.data)+(r.volta&&r.volta!==r.data?' → '+D(r.volta):'');
-const prev=(r,p)=>p.semAdiantamento?0:(semCusto(r)?0:p.alim*AL+(night(r)?rate(r,p)*r.noites:0));
+const prev=(r,p)=>p.semAdiantamento?0:(semCusto(r)?0:p.alim*AL+(night(r)&&!p.semHospedagem&&p.quarto!=='sem'?rate(r,p)*r.noites:0));
 const real=(r,p)=>(r.cancelada||p.cancelada)?0:rAlim(r,p)+rHosp(r,p);
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 let TR=null;
 const vAlim=(r,p)=>p.semAdiantamento||semCusto(r)?0:p.alim*AL;
-const vHosp=(r,p)=>!p.semAdiantamento&&night(r)&&!semCusto(r)?rate(r,p)*r.noites:0;
+const vHosp=(r,p)=>!p.semAdiantamento&&night(r)&&!semCusto(r)&&!p.semHospedagem&&p.quarto!=='sem'?rate(r,p)*r.noites:0;
 const rAlim=(r,p)=>semCusto(r)?0:num(p.alimR)*alimRate(p);
-const rateR=(r,p)=>p.hospVal===''||p.hospVal==null?rate(r,p):num(p.hospVal);const rHosp=(r,p)=>night(r)&&!semCusto(r)?rateR(r,p)*num(p.hospR):0;const excesso=(r,p)=>night(r)&&!semCusto(r)?Math.max(0,(rateR(r,p)-rate(r,p))*num(p.hospR)):0;const pagoDir=(r,p)=>(r.cancelada||p.cancelada)||!night(r)||semCusto(r)?0:p.pagoTipo==='%'?num(p.pagoVal)/100*(p.hospR!==''?rHosp(r,p):vHosp(r,p)):num(p.pagoVal);const LIVE=['alimR','hospR','hospVal','alimVal','justVal','pagoVal'];
+const rateR=(r,p)=>p.hospVal===''||p.hospVal==null?rate(r,p):num(p.hospVal);const rHosp=(r,p)=>night(r)&&!semCusto(r)&&!p.semHospedagem&&p.quarto!=='sem'?rateR(r,p)*num(p.hospR):0;const excesso=(r,p)=>night(r)&&!semCusto(r)&&!p.semHospedagem&&p.quarto!=='sem'?Math.max(0,(rateR(r,p)-rate(r,p))*num(p.hospR)):0;const pagoDir=(r,p)=>(r.cancelada||p.cancelada)||!night(r)||semCusto(r)||p.semHospedagem||p.quarto==='sem'?0:p.pagoTipo==='%'?num(p.pagoVal)/100*(p.hospR!==''?rHosp(r,p):vHosp(r,p)):num(p.pagoVal);const LIVE=['alimR','hospR','hospVal','alimVal','justVal','pagoVal'];
 const ek=c=>S.mes+'|'+c;const entregue=(c,g)=>S.ent[ek(c)]===''||S.ent[ek(c)]==null?g[c].p-g[c].pg:num(S.ent[ek(c)]);
 const who=p=>p.nome+(p.subDe?` (substitui ${p.subDe}${p.motivo?' - '+p.motivo:''})`:'');
 const realCell=(r,p)=>{const ex=excesso(r,p),pg=pagoDir(r,p);return `<div class="sub">${R(rAlim(r,p))} alim.${night(r)?' + '+R(rHosp(r,p))+' hosp.':''}</div><b>${R(real(r,p))}</b>${pg>0?`<div class="sub">Pago à pousada: ${R(pg)}</div>`:''}`};
@@ -430,7 +430,7 @@ $('addr').onclick=()=>{
 $('cancr').onclick=()=>{S.nova=false;S.edit=null;save();drawRotas()};
 
 function addPessoa(r,nome){
-  r.pessoas.push({nome,alim:2*(r.noites||0)+1,quarto:'individual',par:'',par2:'',alimR:'',hospR:'',hospVal:'',pagoTipo:'R$',pagoVal:'',alimVal:'',justVal:''});
+  r.pessoas.push({nome,alim:2*(r.noites||0)+1,quarto:'individual',semHospedagem:false,par:'',par2:'',alimR:'',hospR:'',hospVal:'',pagoTipo:'R$',pagoVal:'',alimVal:'',justVal:''});
 }
 function ungroup(r,p){[p.par,p.par2].filter(Boolean).forEach(n=>{const o=r.pessoas.find(x=>x.nome===n);if(o){o.par=[o.par,o.par2].filter(x=>x&&x!==p.nome)[0]||'';o.par2='';o.quarto=o.par?'dupla':'individual'}});p.par='';p.par2='';p.parExterno=''}
 function setQuarto(r,p,q){ungroup(r,p);p.quarto=q}
@@ -474,7 +474,7 @@ function drawDet(){
       const outros=r.pessoas.filter(x=>x.nome!==p.nome);
       const sel=(sl,val)=>`<select data-f="par" data-slot="${sl}" data-r="${r.id}" data-p="${esc(p.nome)}"><option value="">Escolha…</option>${outros.map(o=>`<option value="${esc(o.nome)}"${o.nome===val?' selected':''}>${esc(o.nome)}</option>`).join('')}${p.quarto==='dupla'?`<option value="__externo__"${p.parExterno?' selected':''}>Pessoa de outro setor</option>`:''}</select>${sl===1&&p.parExterno?`<input data-external-roommate="${r.id}|${esc(p.nome)}" value="${esc(p.parExterno)}" placeholder="Nome da pessoa de outro setor" style="margin-top:5px;width:100%">`:''}`;
       const faltaPar=p.quarto!=='individual'&&!((p.par||p.parExterno)&&(p.quarto==='dupla'||p.par2));
-      const quarto=night(r)?`<td><select data-f="quarto" data-r="${r.id}" data-p="${esc(p.nome)}">${['individual','dupla','triplo'].map(q=>`<option value="${q}"${p.quarto===q?' selected':''}>${q[0].toUpperCase()+q.slice(1)}</option>`).join('')}</select></td><td>${p.quarto==='individual'?'—':sel(1,p.par)+(p.quarto==='triplo'?sel(2,p.par2):'')}${faltaPar?'<div class="warn">Defina com quem divide</div>':''}</td>`:'';
+      const quarto=night(r)?`<td><select data-f="quarto" data-r="${r.id}" data-p="${esc(p.nome)}">${['individual','dupla','triplo','sem'].map(q=>`<option value="${q}"${(p.semHospedagem?'sem':p.quarto)===q?' selected':''}>${q==='sem'?'Sem hospedagem':q[0].toUpperCase()+q.slice(1)}</option>`).join('')}</select></td><td>${p.semHospedagem||p.quarto==='sem'?'<span class="hint">Não solicitar</span>':p.quarto==='individual'?'—':sel(1,p.par)+(p.quarto==='triplo'?sel(2,p.par2):'')}${!p.semHospedagem&&p.quarto!=='sem'&&faltaPar?'<div class="warn">Defina com quem divide</div>':''}</td>`:'';
       return `<tr>${nameCell(r,p)}<td><input class="q" type="number" min="0" value="${p.alim}" data-f="alim" data-r="${r.id}" data-p="${esc(p.nome)}"></td><td class="n p">${R(vAlim(r,p))}</td>${quarto}${night(r)?`<td class="n p">${R(vHosp(r,p))}</td>`:''}<td class="n p"><b>${R(prev(r,p))}</b></td><td><button class="btn ghost sm" data-a="delp" data-r="${r.id}" data-p="${esc(p.nome)}">Remover</button></td></tr>`}).join('');
     return `<div class="panel"><div class="rh"><h3>Rota ${esc(r.destino)}<span class="tag">${r.turno&&r.turno!=='integral'?'Somente '+(r.turno==='manha'?'manhã':'tarde'):night(r)?'Dormir · '+r.noites+(r.noites>1?' noites':' noite'):'Bate e volta'}</span><span class="tag">${r.zona?esc(r.zona)+' · '+esc(r.rotaNome):r.regiao}</span>${r.zona?`<span class="tag">Tarifa ${r.regiao}</span>`:''}</h3><div><span class="hint">${dt(r)}</span> <button class="btn ghost sm" data-a="delr" data-r="${r.id}">Excluir rota</button></div></div>
     ${r.pessoas.length?`<div class="scroll"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty">Adicione quem vai nesta rota.</div>'}
@@ -486,7 +486,7 @@ function drawPre(){
   if(!RM().length){$('lp').innerHTML='<div class="panel empty">Crie as rotas em “Rotas do mês” para prestar contas.</div>';return}
   $('lp').innerHTML=RM().map(r=>{
     const nn=night(r),id=`data-r="${r.id}"`,ok=feita(r),aj=!!r.aj;
-    const sol=p=>`<td class="p">${p.semAdiantamento?'Sem adiantamento':p.alim+' alim.'}${nn&&!p.semAdiantamento?'<br>'+r.noites+' noite(s) · '+p.quarto:''}<div class="sub">${R(prev(r,p))}</div></td>`;
+    const sol=p=>`<td class="p">${p.semAdiantamento?'Sem adiantamento':p.alim+' alim.'}${nn&&!p.semAdiantamento?'<br>'+(p.semHospedagem?'Sem hospedagem':r.noites+' noite(s) · '+p.quarto):''}<div class="sub">${R(prev(r,p))}</div></td>`;
     const who2=p=>`<td><b>${esc(p.nome)}</b>${p.cancelada?'<div class="tag b">Não realizou a rota</div>':''}<div class="sub">${P[p.nome]}${p.subDe?' · substitui '+esc(p.subDe):''}${p.cancelada&&p.cancelMotivo?' · Motivo: '+esc(p.cancelMotivo):''}</div><button class="btn ghost sm" data-a="${p.cancelada?'uncancelp':'cancelp'}" data-r="${r.id}" data-p="${esc(p.nome)}">${p.cancelada?'Reativar':'Cancelar pessoa'}</button></td>`;
     let corpo;
     if(!r.pessoas.length)corpo='<p class="hint">Esta rota ainda não tem colaboradores. Inclua em “Rotas do mês”.</p>';
@@ -508,7 +508,7 @@ function drawPre(){
     <div class="tot" id="rt${r.id}">${totTxt(r)}</div></div>`}).join('');
 }
 
-function grupos(){const g={};RM().forEach(r=>r.pessoas.forEach(p=>{const x=g[p.nome]=g[p.nome]||{p:0,r:0,obs:[],pn:0,ph:0,pa:0,pav:0,rn:0,rh:0,ra:0,rav:0,pg:0,ex:0,pc:0};const ativo=!r.cancelada&&!p.cancelada;x.p+=prev(r,p);x.r+=real(r,p);x.pc+=lanc(r,p)?prev(r,p):0;/* Solicitações são registradas na criação da rota e permanecem no histórico mesmo se houver cancelamento. Realizado considera somente rotas/pessoas não canceladas. */x.pa+=p.semAdiantamento?0:num(p.alim);x.pav+=vAlim(r,p);if(ativo){x.pn+=night(r)?r.noites:0;x.ph+=vHosp(r,p);x.rn+=night(r)?num(p.hospR):0;x.rh+=rHosp(r,p);x.ra+=num(p.alimR);x.rav+=rAlim(r,p);x.pg+=pagoDir(r,p);x.ex+=excesso(r,p)}if(r.cancelada)x.obs.push('rota cancelada: '+(r.cancelMotivo||'sem motivo informado'));else if(p.cancelada)x.obs.push('não realizou: '+(p.cancelMotivo||'sem motivo informado'));if(p.subDe)x.obs.push('substituiu '+p.subDe+' ('+r.destino+')')}));return g}
+function grupos(){const g={};RM().forEach(r=>r.pessoas.forEach(p=>{const x=g[p.nome]=g[p.nome]||{p:0,r:0,obs:[],pn:0,ph:0,pa:0,pav:0,rn:0,rh:0,ra:0,rav:0,pg:0,ex:0,pc:0};x.p+=prev(r,p);x.r+=real(r,p);x.pc+=lanc(r,p)?prev(r,p):0;x.pn+=night(r)?r.noites:0;x.ph+=vHosp(r,p);x.pa+=p.alim;x.pav+=vAlim(r,p);x.rn+=night(r)?num(p.hospR):0;x.rh+=rHosp(r,p);x.ra+=num(p.alimR);x.rav+=rAlim(r,p);x.pg+=pagoDir(r,p);x.ex+=excesso(r,p);if(r.cancelada)x.obs.push('rota cancelada: '+(r.cancelMotivo||'sem motivo informado'));else if(p.cancelada)x.obs.push('não realizou: '+(p.cancelMotivo||'sem motivo informado'));if(p.subDe)x.obs.push('substituiu '+p.subDe+' ('+r.destino+')')}));return g}
 
 function ajustesMesHtml(){
  const itens=[];
@@ -624,7 +624,7 @@ document.addEventListener('change',e=>{
   else{
     const r=rota(t.r);if(t.f==='obs'){r.obs=v}else if(t.f==='pousada'){r.pousada=v}
     else{const p=r.pessoas.find(x=>x.nome===t.p);
-      if(t.f==='quarto')setQuarto(r,p,v);
+      if(t.f==='quarto'){if(v==='sem'){ungroup(r,p);p.semHospedagem=true;p.quarto='individual';p.hospR=0;p.hospVal='';p.pagoVal=''}else{p.semHospedagem=false;setQuarto(r,p,v)}}
       else if(t.f==='par')setPar(r,p,v,+e.target.dataset.slot||1);
       else if(t.f==='pagoTipo')p.pagoTipo=v;else p[t.f]=v===''?'':Math.max(0,+v)}
   }
