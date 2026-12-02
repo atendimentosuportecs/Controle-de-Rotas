@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Controle de Rotas</title>
 <link rel="icon" type="image/png" href="/Controle-de-Rotas/favicon.png?v=3">
-</head>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Controle de Rotas</title>
@@ -41,9 +41,9 @@ nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--prev);color:var(--prev-ink);margin-left:6px;vertical-align:middle}
 .tag.o{background:var(--real);color:var(--real-ink)}
 table{border-collapse:collapse;width:100%;min-width:780px}
-th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th,td{padding:7px 8px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-size:13px;font-weight:600;color:var(--mut)}
-td.n,th.n{text-align:right;white-space:nowrap}
+td.n,th.n{text-align:center;white-space:nowrap}
 .p{background:var(--prev);color:var(--prev-ink)}.r{background:var(--real);color:var(--real-ink)}
 td input.q{width:68px;padding:5px 8px}td select,td input{padding:5px 8px}
 .add{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -143,12 +143,13 @@ th.p{background:#bfc6cf;color:#222a33}th.r{background:#dde1e6;color:#222a33}
 #authCard .btn{height:48px;border-radius:10px;background:linear-gradient(90deg,#ef0018,#c90012);box-shadow:0 8px 18px #d7192030;font-size:14px}#authMsg{color:#c40016;margin-top:12px}.auth-foot{font-size:10px;color:#8290a2;margin-top:30px}.auth-foot b{color:#14243a}
 .password-wrap{position:relative;width:100%;display:flex;align-items:center}.password-wrap input{width:100%;padding-right:48px!important}.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#65748a;display:grid;place-items:center;cursor:pointer;padding:0}.password-toggle:hover{background:#f1f4f8;color:#14243a}.password-toggle svg{width:19px;height:19px;display:block}.auth-logo-bottom{display:block;width:212px;height:70px;object-fit:contain;margin:34px auto 0;max-width:100%}
 @media(max-width:800px){.top{top:0;padding:10px 12px;gap:8px}.top nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.top nav button{flex:0 0 auto}.me{margin-left:auto}}
-.btn.prev-all{background:#218044;color:#fff}.btn.cancel-route{background:#c81927;color:#fff;border:0;min-height:42px;padding:10px 16px}.pa .btn.cancel-route,.pa .btn.prev-all{min-width:205px}
+.btn.prev-all{background:#218044;color:#fff}.btn.cancel-route{background:#c81927;color:#fff;border:0;min-height:42px;padding:10px 16px}.pa .btn.cancel-route{min-width:0}.pa .btn.prev-all{min-width:0;padding:9px 14px;font-size:14px}
 
 .adjust-detail-btn{border:0;background:transparent;padding:4px 0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:800}.adjust-detail-btn:hover{filter:brightness(.8)}
 .mov-detail-backdrop{position:fixed;inset:0;background:#10182799;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
 /* Atributo hidden deve prevalecer sobre o display:flex do modal. */
 .mov-detail-backdrop[hidden]{display:none!important}.mov-detail-modal{background:var(--surf,#fff);color:var(--ink,#182334);width:min(720px,100%);max-height:min(86vh,850px);overflow:auto;border-radius:16px;box-shadow:0 24px 70px #0004;padding:22px}.mov-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.mov-detail-head h2{font-size:19px;margin:0 0 5px}.mov-detail-close{border:1px solid var(--line);background:var(--surf2);border-radius:9px;padding:7px 11px;cursor:pointer}.mov-detail-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.mov-detail-card h3{font-size:14px;margin:0 0 10px}.mov-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mov-detail-item{background:var(--surf2);border-radius:8px;padding:9px}.mov-detail-item small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.mov-detail-item b{font-size:13px}.mov-detail-reason{font-size:13px;line-height:1.55;margin:8px 0 0}.mov-detail-total{font-size:17px;font-weight:800;color:#bd2632}@media(max-width:520px){.mov-detail-modal{padding:16px}.mov-detail-grid{grid-template-columns:1fr 1fr}}
+.prestation-table th:first-child,.prestation-table td:first-child{text-align:left}.prestation-table th:nth-child(2),.prestation-table td:nth-child(2){text-align:center}
 .adjustments{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.adjustments h3{font-size:15px;margin:0 0 10px}.adjustment-list{margin:0;padding-left:20px;color:var(--ink);font-size:13px}.adjustment-list li{margin:7px 0;line-height:1.5}.adjust-return{color:#c62828;font-weight:700}.adjust-receive{color:#218044;font-weight:700}.adjust-note{color:var(--muted);font-weight:600}
 
 .calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
@@ -197,6 +198,7 @@ th.p{background:#bfc6cf;color:#222a33}th.r{background:#dde1e6;color:#222a33}
 <button class="mb" data-t="pre" aria-selected="false">Prestação de contas</button>
 <button class="mb" data-t="dsh" aria-selected="false">Dashboard</button>
 <button class="mb" data-t="cad" aria-selected="false">Cadastros</button>
+<button class="mb" data-t="hist" aria-selected="false">Histórico</button>
 </nav>
 <div class="me"><label>Mês<input type="month" id="mes"></label><span><b id="userDisplay">Usuário</b><span id="cloudStatus">Conectando ao banco…</span><button id="logoutBtn" class="btn ghost sm" type="button">Sair</button></span></div></header>
 <div class="wrap">
@@ -230,13 +232,17 @@ th.p{background:#bfc6cf;color:#222a33}th.r{background:#dde1e6;color:#222a33}
 </section>
 
 
+<section id="hist" hidden>
+  <div class="panel"><div class="rh"><h2 style="margin:0">Histórico de atividades</h2><span class="hint">Registro de alterações realizadas pelos usuários</span></div>
+  <div class="fil" style="margin-bottom:12px"><label>Usuário<select id="histUser"><option value="">Todos</option></select></label><label>Tipo de atividade<select id="histType"><option value="">Todas</option><option value="Rota">Rotas</option><option value="Ajuste">Ajustes de rota</option><option value="Prestação">Prestação de contas</option><option value="Edição">Edições</option></select></label></div>
+  <div id="historyList"></div></div>
+</section>
+
 <section id="dsh" hidden>
-  <div class="panel"><div class="form"><label>Data inicial<input type="date" id="dashInicio"></label><label>Data final<input type="date" id="dashFim"></label></div><p class="hint">O dashboard considera as rotas com data de ida dentro do intervalo selecionado.</p></div>
+  <div class="panel"><div class="form"><label>Data inicial<input type="date" id="dashInicio"></label><label>Data final<input type="date" id="dashFim"></label></div><p class="hint">Resumo das rotas com data de ida dentro do período selecionado.</p></div>
   <div id="dk" class="kcs"></div>
-  <div class="g2"><div class="panel"><h2>Por zona</h2><div id="dz"></div></div><div class="panel"><h2>Por centro de custo</h2><div id="dcc"></div></div></div>
-  <div class="g2"><div class="panel"><h2>Despesas por mês · selecione um mês</h2><div id="dmo"></div></div><div class="panel"><h2>Pousadas mais usadas no mês</h2><div id="dpou"></div></div></div>
-  <div class="panel"><div class="rh"><h2 style="margin:0">Detalhamento do mês selecionado</h2><span id="dmesLabel" class="tag"></span></div><div id="dmesKpis" class="kcs"></div><h3 style="font-size:15px;margin:16px 0 8px">Cidades visitadas</h3><div id="dmesCities"></div><h3 style="font-size:15px;margin:18px 0 8px">Visitas realizadas · datas e clientes atendidos</h3><div id="dmesVisits"></div></div>
-  <div class="panel"><div class="rh"><h2 style="margin:0">Detalhe por zona e centro de custo</h2><span><button class="btn ghost sm" id="xls">Copiar dados do mês (colar no Excel)</button> <span class="hint" id="xm" aria-live="polite"></span></span></div><div id="rz1"></div><div id="rz2" style="margin-top:18px"></div></div>
+  <div class="panel"><h2>Resumo por cidade</h2><div id="dz"></div></div>
+  <div class="panel"><h2>Despesas por centro de custo</h2><div id="dcc"></div></div>
 </section>
 
 <section id="cad" hidden><div id="sn"></div>
@@ -322,15 +328,29 @@ async function syncColabsCloud(){
 }
 async function saveCloud(){if(!cloudReady)return;try{await syncColabsCloud();const {error}=await sb.from('controle_rotas').upsert({id:1,dados:S,atualizado_em:new Date().toISOString()},{onConflict:'id'});if(error)throw error;$('cloudStatus').textContent='Sincronizado com o banco';}catch(e){$('cloudStatus').textContent='Falha ao sincronizar: '+(e.message||'verifique a conexão');console.error(e)}}
 function nomeUsuarioLogado(user){
+  const email=String(user?.email||'').toLowerCase();
+  if(email.includes('leticia'))return 'Letícia Mendes';
+  if(email.includes('karyne'))return 'Karyne Brandão';
+  if(email.includes('sindel'))return 'Sindel Vitória';
+  if(email.includes('karina'))return 'Karina Alves';
   const meta=user?.user_metadata||{};
   const nome=meta.nome_completo||meta.full_name||meta.name||meta.nome||meta.display_name;
   if(nome&&String(nome).trim())return String(nome).trim();
-  const email=String(user?.email||'').toLowerCase();
-  if(email.includes('sindel'))return 'Sindel Vitória';
   const parte=email.split('@')[0]||'Usuário';
   return parte.replace(/[._-]+/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase());
 }
-async function startApp(){const {data:{session}}=await sb.auth.getSession();if(!session){$('authGate').style.display='flex';return} $('authGate').style.display='none';$('authEmail').value=session.user.email||'';$('userDisplay').textContent=nomeUsuarioLogado(session.user);try{const {data,error}=await sb.from('controle_rotas').select('dados').eq('id',1).maybeSingle();if(error)throw error;if(data&&data.dados&&Object.keys(data.dados).length){S=data.dados;S.colabs=S.colabs||Object.keys(P).map(n=>({nome:n,cc:P[n]}));S.zonas=S.zonas||ZONAS;S.pous=S.pous||POUS;S.ent=S.ent||{};S.rotas=S.rotas||[];S.tar&&Object.assign(T,S.tar);if(S.al)AL=S.al;syncP();localStorage.setItem('rotas-v3',JSON.stringify(S));}else{const {error:saveError}=await sb.from('controle_rotas').upsert({id:1,dados:S,atualizado_em:new Date().toISOString()},{onConflict:'id'});if(saveError)throw saveError;}await syncColabsCloud();cloudReady=true;$('cloudStatus').textContent='Conectado · '+session.user.email;draw();}catch(e){$('cloudStatus').textContent='Erro ao carregar banco: '+e.message;console.error(e)}}
+let usuarioAtual='Usuário';
+function registrarHistorico(tipo,acao,detalhe=''){
+  if(!S.historico)S.historico=[];
+  const item={id:Date.now()+Math.random(),quando:new Date().toISOString(),usuario:usuarioAtual,tipo,acao,detalhe:String(detalhe||'').slice(0,500)};
+  S.historico.unshift(item);S.historico=S.historico.slice(0,1500);
+  if(cloudReady)sb.from('historico_rotas').insert({usuario:item.usuario,tipo:item.tipo,acao:item.acao,detalhe:item.detalhe}).then(({error})=>{if(error)console.warn('Não foi possível gravar o histórico no banco:',error.message)});
+}
+async function startApp(){const {data:{session}}=await sb.auth.getSession();if(!session){$('authGate').style.display='flex';return} $('authGate').style.display='none';$('authEmail').value=session.user.email||'';usuarioAtual=nomeUsuarioLogado(session.user);$('userDisplay').textContent=usuarioAtual;try{const {data,error}=await sb.from('controle_rotas').select('dados').eq('id',1).maybeSingle();if(error)throw error;if(data&&data.dados&&Object.keys(data.dados).length){S=data.dados;S.colabs=S.colabs||Object.keys(P).map(n=>({nome:n,cc:P[n]}));S.zonas=S.zonas||ZONAS;S.pous=S.pous||POUS;S.ent=S.ent||{};S.rotas=S.rotas||[];S.historico=S.historico||[];S.tar&&Object.assign(T,S.tar);if(S.al)AL=S.al;S.historico=S.historico||[];syncP();localStorage.setItem('rotas-v3',JSON.stringify(S));}else{const {error:saveError}=await sb.from('controle_rotas').upsert({id:1,dados:S,atualizado_em:new Date().toISOString()},{onConflict:'id'});if(saveError)throw saveError;}await syncColabsCloud();cloudReady=true;
+  const histResp=await sb.from('historico_rotas').select('id,created_at,usuario,tipo,acao,detalhe').order('created_at',{ascending:false}).limit(1500);
+  if(!histResp.error&&histResp.data){S.historico=histResp.data.map(x=>({id:x.id,quando:x.created_at,usuario:x.usuario,tipo:x.tipo,acao:x.acao,detalhe:x.detalhe||''}));}
+  else if(histResp.error)console.warn('Histórico do banco indisponível. Execute o SQL de criação da tabela historico_rotas.',histResp.error.message);
+  $('cloudStatus').textContent='Conectado · '+session.user.email;draw();}catch(e){$('cloudStatus').textContent='Erro ao carregar banco: '+e.message;console.error(e)}}
 $('togglePassword').addEventListener('click',()=>{const input=$('authPassword');const show=input.type==='password';input.type=show?'text':'password';$('togglePassword').setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');$('togglePassword').setAttribute('title',show?'Ocultar senha':'Mostrar senha');$('togglePassword').setAttribute('aria-pressed',String(show));$('togglePassword').innerHTML=show?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0112 5c6.4 0 10 7 10 7a16 16 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 004-.8"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';});
 $('authForm').addEventListener('submit',async e=>{e.preventDefault();$('authMsg').textContent='Entrando…';const {error}=await sb.auth.signInWithPassword({email:$('authEmail').value.trim(),password:$('authPassword').value});if(error){$('authMsg').textContent='Não foi possível entrar: '+error.message;return}await startApp()});
 $('logoutBtn').addEventListener('click',async()=>{cloudReady=false;await sb.auth.signOut();$('authGate').style.display='flex';$('authMsg').textContent='Você saiu do sistema.'});
@@ -437,8 +457,8 @@ $('addr').onclick=()=>{
   const fr=cs.map(c=>z.rotas.find(rr=>rr.cidades.includes(c))).filter(Boolean),tf=fr.map(rr=>tarR(z,rr)).sort((a,b)=>T[b].individual-T[a].individual)[0]||z.tarifa;
   const nn=dias(),dd=$('ndt').value,vv=$('ndv').value||dd,turno=$('nturno').value,base={destino:cs.join(', '),turno,zona:z.nome,rotaNome:[...new Set(fr.map(rr=>rr.nome))].join(' + ')||'Outro destino',regiao:tf,data:dd,volta:vv,tipo:nn>0?'pernoite':'bate',noites:nn};
   let r=S.edit&&rota(S.edit);
-  if(r){const old=2*(r.noites||0)+1;r.pessoas.forEach(p=>{if(p.alim===old)p.alim=2*nn+1});Object.assign(r,base)}
-  else{r=Object.assign({id:Date.now(),obs:'',pessoas:[],draft:true},base);S.rotas.push(r)}
+  if(r){const oldDest=r.destino;const old=2*(r.noites||0)+1;r.pessoas.forEach(p=>{if(p.alim===old)p.alim=2*nn+1});Object.assign(r,base);registrarHistorico('Edição','Rota editada',`${oldDest} → ${r.destino} · ${D(r.data)}`)}
+  else{r=Object.assign({id:Date.now(),obs:'',pessoas:[],draft:true},base);S.rotas.push(r);registrarHistorico('Rota','Nova rota criada',`${r.destino} · ${D(r.data)}`)}
   $('no').value='';document.querySelectorAll('#nc input').forEach(x=>x.checked=false);S.mes=dd.slice(0,7)||S.mes;S.open=r.id;S.nova=false;S.edit=null;hint();save();draw();$('mes').value=S.mes;
 };
 $('cancr').onclick=()=>{S.nova=false;S.edit=null;save();drawRotas()};
@@ -501,12 +521,12 @@ function drawPre(){
   $('lp').innerHTML=RM().map(r=>{
     const nn=night(r),id=`data-r="${r.id}"`,ok=feita(r),aj=!!r.aj;
     const sol=p=>`<td class="p">${p.semAdiantamento?'Sem adiantamento':p.alim+' alim.'}${nn&&!p.semAdiantamento?'<br>'+(p.semHospedagem?'Sem hospedagem':r.noites+' noite(s) · '+p.quarto):''}<div class="sub">${R(prev(r,p))}</div></td>`;
-    const who2=p=>`<td><b>${esc(p.nome)}</b>${p.cancelada?'<div class="tag b">Não realizou a rota</div>':''}<div class="sub">${P[p.nome]}${p.subDe?' · substitui '+esc(p.subDe):''}${p.cancelada&&p.cancelMotivo?' · Motivo: '+esc(p.cancelMotivo):''}</div><button class="btn ghost sm" data-a="${p.cancelada?'uncancelp':'cancelp'}" data-r="${r.id}" data-p="${esc(p.nome)}">${p.cancelada?'Reativar':'Cancelar pessoa'}</button></td>`;
+    const who2=p=>`<td><b>${esc(p.nome)}</b>${p.cancelada?'<div class="tag b">Não realizou a rota</div>':''}<div class="sub">${P[p.nome]}${p.subDe?' · substitui '+esc(p.subDe):''}${p.cancelada&&p.cancelMotivo?' · Motivo: '+esc(p.cancelMotivo):''}</div><button class="btn ghost sm" data-a="${p.cancelada?'uncancelp':'cancelp'}" data-r="${r.id}" data-p="${esc(p.nome)}">${p.cancelada?'Reintegrar à rota':'Remover da rota'}</button></td>`;
     let corpo;
     if(!r.pessoas.length)corpo='<p class="hint">Esta rota ainda não tem colaboradores. Inclua em “Rotas do mês”.</p>';
     else if(!aj){
-      corpo=`<div class="scroll"><table class="fit"><thead><tr><th>Pessoa</th><th class="p">Solicitado</th>${ok?'<th class="n r">Gasto de fato</th>':''}</tr></thead><tbody>${r.pessoas.map(p=>`<tr>${who2(p)}${sol(p)}${ok?`<td class="n r" data-rv="${r.id}|${esc(p.nome)}">${p.cancelada?'<b>R$ 0,00</b><div class="sub">Cancelado: '+esc(p.cancelMotivo||'')+'</div>':realCell(r,p)}</td>`:''}</tr>`).join('')}</tbody></table></div>
-      <div class="pa">${ok?`<b class="ok">✓ Prestação concluída</b><button class="btn ghost sm" data-a="aj" ${id}>Houve ajuste</button><button class="btn ghost sm" data-a="reabrir" ${id}>Desfazer</button>`:`<button class="btn big prev-all" data-a="tudo" ${id}>✓ Marcar tudo como previsto</button><button class="btn ghost" data-a="aj" ${id}>Houve ajuste</button>`}</div>`}
+      corpo=`<div class="scroll"><table class="fit prestation-table"><thead><tr><th>Pessoa</th><th class="p">Solicitado</th>${ok?'<th class="n r">Gasto de fato</th>':''}</tr></thead><tbody>${r.pessoas.map(p=>`<tr>${who2(p)}${sol(p)}${ok?`<td class="n r" data-rv="${r.id}|${esc(p.nome)}">${p.cancelada?'<b>R$ 0,00</b><div class="sub">Cancelado: '+esc(p.cancelMotivo||'')+'</div>':realCell(r,p)}</td>`:''}</tr>`).join('')}</tbody></table></div>
+      <div class="pa">${ok?`<b class="ok">✓ Prestação concluída</b><button class="btn ghost sm" data-a="aj" ${id}>Houve ajuste</button><button class="btn ghost sm" data-a="reabrir" ${id}>Desfazer</button>`:`<button class="btn big prev-all" data-a="tudo" ${id}>✓ Realizado conforme previsto</button><button class="btn ghost" data-a="aj" ${id}>Houve ajuste</button>`}</div>`}
     else{
       const rows=r.pessoas.map(p=>{const pn=`data-p="${esc(p.nome)}"`;
         const candidatos=S.colabs.filter(c=>!r.pessoas.some(x=>x.nome===c.nome)).map(c=>`<option value="${esc(c.nome)}">${esc(c.nome)}</option>`).join('');
@@ -527,24 +547,30 @@ function grupos(){const g={};RM().forEach(r=>r.pessoas.forEach(p=>{const x=g[p.n
 function ajustesMesHtml(){
  const itens=[];
  RM().forEach(r=>{
-  if(r.cancelada){r.pessoas.forEach(p=>{itens.push(`<li><b>${D(r.data)} · ${esc(p.nome)} · ${esc(r.destino)}:</b> <span class="adjust-note">Rota cancelada.</span> O valor adiantado foi considerado no fechamento financeiro do mês. Motivo: ${esc(r.cancelMotivo||'Não informado')}.</li>`)});return}
+  // Não exibe diferenças de prestações ainda pendentes.
+  if(!feita(r))return;
   r.pessoas.forEach(p=>{
-   if(p.cancelada){itens.push(`<li><b>${D(r.data)} · ${esc(p.nome)} · ${esc(r.destino)}:</b> não realizou esta rota. O valor adiantado foi considerado no fechamento financeiro do mês. Motivo: ${esc(p.cancelMotivo||'Não informado')}.${p.substituidoPor?' Foi substituída por '+esc(p.substituidoPor)+'.':''}</li>`);return}
-   if(p.semAdiantamento){itens.push(`<li><b>${D(r.data)} · ${esc(p.nome)} · ${esc(r.destino)}:</b> realizou a rota como substituta, sem receber adiantamento. O gasto realizado foi considerado no fechamento financeiro do mês.${p.subDe?' Substituiu '+esc(p.subDe)+'.':''}${p.motivo?' Motivo: '+esc(p.motivo)+'.':''}</li>`);return}
+   const base=`<b>${D(r.data)} · ${esc(p.nome)} · ${esc(r.destino)}:</b> `;
+   if(r.cancelada||p.cancelada){
+    const devolve=devolucaoColab(r,p);
+    if(devolve>0)itens.push(`<li>${base}<span class="adjust-note">Não realizou a rota.</span> Devolução de ${R(devolve)} considerada no saldo mensal. Motivo: ${esc(r.cancelada?r.cancelMotivo||'Não informado':p.cancelMotivo||'Não informado')}.${p.substituidoPor?' Foi substituída por '+esc(p.substituidoPor)+'.':''}</li>`);
+    return;
+   }
    const difAl=num(p.alimR)-num(p.alim),difNo=night(r)?num(p.hospR)-num(r.noites):0,detalhes=[];
    if(difAl!==0)detalhes.push(`${difAl>0?'+':''}${difAl} alimentação(ões) (${R(rAlim(r,p)-vAlim(r,p))})`);
-   if(devolucaoColab(r,p)>0||ressarcimentoColab(r,p)>0)detalhes.push('diferença financeira considerada no saldo mensal do colaborador');
    if(difNo!==0)detalhes.push(`${difNo>0?'+':''}${difNo} diária(s) (${R(rHosp(r,p)-vHosp(r,p))})`);
    if(p.alimVal!==''&&p.alimVal!=null&&num(p.alimVal)!==AL)detalhes.push(`valor por refeição alterado para ${R(num(p.alimVal))}`);
    if(p.hospVal!==''&&p.hospVal!=null&&num(p.hospVal)!==rate(r,p))detalhes.push(`diária alterada para ${R(num(p.hospVal))}`);
    if(pagoDir(r,p)>0)detalhes.push(`${R(pagoDir(r,p))} pago diretamente à pousada`);
    if(p.subDe)detalhes.push(`substituição de ${esc(p.subDe)} por ${esc(p.nome)}${p.motivo?' · '+esc(p.motivo):''}`);
-   if(detalhes.length)itens.push(`<li><b>${D(r.data)} · ${esc(p.nome)} · ${esc(r.destino)}:</b> ${detalhes.join('; ')}.${p.justVal?' Justificativa: '+esc(p.justVal):''}</li>`);
+   const devolve=devolucaoColab(r,p),recebe=ressarcimentoColab(r,p);
+   if(devolve>0)detalhes.push(`valor a devolver: ${R(devolve)}`);
+   if(recebe>0)detalhes.push(`valor a ressarcir: ${R(recebe)}`);
+   if(detalhes.length)itens.push(`<li>${base}${detalhes.join('; ')}.${p.justVal?' Justificativa: '+esc(p.justVal):''}</li>`);
   });
  });
- return `<div class="adjustments"><h3>Ajustes do mês · diferenças entre previsto e realizado</h3>${itens.length?`<ul class="adjustment-list">${itens.join('')}</ul>`:'<p class="hint">Nenhum ajuste identificado. Os valores realizados permanecem conforme o previsto.</p>'}</div>`;
+ return itens.length?`<div class="adjustments"><h3>Ajustes do mês · diferenças entre previsto e realizado</h3><ul class="adjustment-list">${itens.join('')}</ul></div>`:'';
 }
-
 function movimentosResumoHtml(){const m=movimentosFinanceiros(),lista=(arr,acao)=>arr.length?`<ul class="adjustment-list">${arr.map(x=>`<li><b>${esc(x.nome)}</b> · ${D(x.data)} · ${esc(x.cidade)}: ${acao} <b>${R(x.valor)}</b> <span class="sub">(${esc(x.motivo)})</span></li>`).join('')}</ul>`:'<p class="hint">Nenhuma movimentação deste tipo.</p>';const td=sum(m.devolver,x=>x.valor),ta=sum(m.ressarcir,x=>x.valor);return `<div class="adjustments"><h3>Movimentações para o Financeiro</h3><p><b>Devoluções dos colaboradores: ${R(td)}</b></p>${lista(m.devolver,'Devolver ao Financeiro:')}<p style="margin-top:12px"><b>Ressarcimentos aos colaboradores: ${R(ta)}</b></p>${lista(m.ressarcir,'Ressarcir ao colaborador:')}</div>`}
 
 function drawRes(){
@@ -577,16 +603,19 @@ function email(){
  const all=rs.flatMap(r=>r.pessoas.map(p=>[r,p]));
  const al=sum(all,([r,p])=>sol?vAlim(r,p):rAlim(r,p));
  const hs=sum(all,([r,p])=>sol?vHosp(r,p):rHosp(r,p));
- const cc={},porPessoa={};all.forEach(([r,p])=>{const k=P[p.nome]||'Não informado';cc[k]=(cc[k]||0)+(sol?prev(r,p):real(r,p)-pagoDir(r,p));porPessoa[p.nome]=(porPessoa[p.nome]||0)+(sol?prev(r,p):real(r,p)-pagoDir(r,p))});
- const resumo=`Resumo\n  Alimentação: ${R(al)}\n  Hospedagem: ${R(hs)}\n  Valor por colaborador:\n${Object.keys(porPessoa).sort().map(k=>`    - ${k}: ${R(porPessoa[k])}`).join('\n')}\n  Por centro de custo:\n${Object.keys(cc).filter(k=>cc[k]!==0).sort().map(k=>`    - ${k}: ${R(cc[k])}`).join('\n')}`;
- const saldos=saldoFinanceiro();const linhasSaldo=saldos.filter(x=>x.saldo!==0).map(x=>`  - ${x.nome}: ${x.saldo>0?'Devolver ao Financeiro ':'Receber do Financeiro '}${R(Math.abs(x.saldo))}`).join('\n')||'  - Sem saldo financeiro após compensação.';const linhasObs=saldos.flatMap(x=>x.obs.map(o=>`  - ${o.nome} · ${D(o.data)} · ${o.cidade}: ${o.tipo==='devolver'?'devolução prevista':'valor a receber'} ${R(o.valor)} (${o.motivo})`)).join('\n')||'  - Nenhum ajuste.';const blocoMov=`\n\nAJUSTES FINANCEIROS — SALDO DO MÊS POR COLABORADOR\n${linhasSaldo}\n\nDetalhamento dos acontecimentos registrados:\n${linhasObs}`;
+ const porPessoa={};all.forEach(([r,p])=>{porPessoa[p.nome]=(porPessoa[p.nome]||0)+(sol?prev(r,p):real(r,p)-pagoDir(r,p))});
  if(sol){
-  $('esub').value=`Solicitação de valores - Rotas de ${MN()}`;
-  $('eb').value=`Olá, time Financeiro!\n\nSegue a solicitação de valores para os colaboradores que irão realizar as rotas de CS, conforme planejado.\n\n${resumo}\n\nTotal solicitado: ${R(al+hs)}\n\nFico à disposição para qualquer ajuste.\n\nAtenciosamente,`;
+  const mes=MN().toLocaleUpperCase('pt-BR');
+  $('esub').value=`Solicitação de Verba para Rotas de CS - ${mes}`;
+  $('eb').value=`Bom dia!\n\nSolicito a liberação de verba para os colaboradores que irão realizar as Rotas de CS programadas para o mês de ${mes} conforme planejamento.\n\nResumo\n  Alimentação: ${R(al)}\n  Hospedagem: ${R(hs)}\n  Valor por colaborador:\n${Object.keys(porPessoa).sort().map(k=>`    - ${k}: ${R(porPessoa[k])}`).join('\n')}\n\nTotal solicitado: ${R(al+hs)}\n\nAtenciosamente,`;
  }else{
-  const g=grupos(),n=Object.keys(g),te=sum(n,c=>g[c].p),tr=sum(n,c=>g[c].r),pg=sum(n,c=>g[c].pg),d=tr-te-pg;
-  $('esub').value=`Prestação de contas - Rotas de ${MN()}`;
-  $('eb').value=`Olá, time Financeiro!\n\nSegue a prestação de contas das rotas de ${MN()}.\n\n${resumo}${blocoMov}\n\nTotal solicitado: ${R(te)}\nGasto de fato: ${R(tr)}${pg?`\nPago diretamente pelo Financeiro à pousada: ${R(pg)}`:''}\nSaldo geral (apenas conferência): ${R(Math.abs(d))} ${d>0?'a ressarcir':d<0?'a devolver':'(sem diferença)'}\nOs valores de devolução e ressarcimento acima devem ser processados separadamente, sem compensação entre colaboradores ou rotas.\n\nAtenciosamente,`;
+  const devolucoes=saldoFinanceiro().filter(x=>x.saldo>0);
+  const totalDevolver=sum(devolucoes,x=>x.saldo);
+  const bloco=devolucoes.length
+   ? `\n\nResumo de valores a devolver ao Financeiro\n${devolucoes.map(x=>`  - ${x.nome}: ${R(x.saldo)}`).join('\n')}\n\nTotal a devolver: ${R(totalDevolver)}`
+   : '\n\nResumo\n  Não há valores a devolver ao Financeiro neste período.';
+  $('esub').value=`Prestação de Contas das Rotas de CS - ${MN().toLocaleUpperCase('pt-BR')}`;
+  $('eb').value=`Bom dia!\n\nSegue a prestação de contas das Rotas de CS realizadas no mês de ${MN()}.\n${bloco}\n\nAtenciosamente,`;
  }
 }
 
@@ -595,7 +624,7 @@ function drawAcomp(){
  const rs=RA().filter(r=>!r.draft);
  $('acompbody').innerHTML=rs.length?`<div class="scroll"><table class="acomp-table"><thead><tr><th>Data</th><th>Zona</th><th>Cidade</th><th>Quem vai do CS?</th><th>Carro</th><th>Quem dirige?</th><th>Turno</th><th>Clientes atendidos</th><th>Observações</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${D(r.data)}${r.volta&&r.volta!==r.data?' a '+D(r.volta):''}</td><td>${esc(r.zona||'')}</td><td>${esc(r.destino||'')}</td><td>${esc(r.pessoas.map(p=>p.nome).join(', '))}</td><td><input data-track="carro" data-r="${r.id}" value="${esc(r.carro||'')}" placeholder="Veículo"></td><td><input data-track="motorista" data-r="${r.id}" value="${esc(r.motorista||'')}" placeholder="Motorista"></td><td><select data-track="turno" data-r="${r.id}"><option value="integral"${(r.turno||'integral')==='integral'?' selected':''}>Manhã e tarde</option><option value="manha"${r.turno==='manha'?' selected':''}>Manhã</option><option value="tarde"${r.turno==='tarde'?' selected':''}>Tarde</option></select></td><td><input type="number" min="0" data-track="clientes" data-r="${r.id}" value="${r.clientes??''}" placeholder="0"></td><td><input data-track="obs" data-r="${r.id}" value="${esc(r.obs||'')}" placeholder="Observações da visita"></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">As rotas salvas do mês aparecerão aqui para acompanhamento.</div>';
 }
-document.addEventListener('change',e=>{const t=e.target.dataset;if(!t.track)return;const r=rota(t.r);r[t.track]=t.track==='clientes'?(e.target.value===''?'':Math.max(0,+e.target.value)):e.target.value;save();drawAcomp()});
+document.addEventListener('change',e=>{const t=e.target.dataset;if(!t.track)return;const r=rota(t.r);registrarHistorico('Edição','Acompanhamento da rota editado',`${r?.destino||'Rota'} · ${t.track}`);r[t.track]=t.track==='clientes'?(e.target.value===''?'':Math.max(0,+e.target.value)):e.target.value;save();drawAcomp()});
 
 
 document.addEventListener('click',e=>{
@@ -606,9 +635,18 @@ document.addEventListener('click',e=>{
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Acompanhamento_rotas_'+S.mes+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 });
 
-function draw(){drawFil();drawRotas();drawPre();drawRes();email();drawCad();drawPou();drawDsh();drawPSub();drawAcomp();if($('calMes'))$('calMes').value=S.mes;drawCalendar()}
+function drawHistorico(){
+ const items=S.historico||[],u=$('histUser')?.value||'',t=$('histType')?.value||'';
+ const users=[...new Set(items.map(x=>x.usuario).filter(Boolean))].sort();
+ if($('histUser')){const old=$('histUser').value;$('histUser').innerHTML='<option value="">Todos</option>'+users.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');$('histUser').value=users.includes(old)?old:''}
+ const list=items.filter(x=>(!u||x.usuario===u)&&(!t||x.tipo===t));
+ $('historyList').innerHTML=list.length?`<div class="scroll"><table class="fit"><thead><tr><th>Data e hora</th><th>Usuário</th><th>Atividade</th><th>Ação</th><th>Detalhes</th></tr></thead><tbody>${list.map(x=>`<tr><td>${new Date(x.quando).toLocaleString('pt-BR')}</td><td><b>${esc(x.usuario)}</b></td><td>${esc(x.tipo)}</td><td>${esc(x.acao)}</td><td>${esc(x.detalhe||'—')}</td></tr>`).join('')}</tbody></table></div><p class="hint">${list.length} registro(s) exibido(s).</p>`:'<div class="empty">Nenhuma atividade encontrada.</div>';
+}
+$('histUser')?.addEventListener('change',drawHistorico);$('histType')?.addEventListener('change',drawHistorico);
+function draw(){drawHistorico();drawFil();drawRotas();drawPre();drawRes();email();drawCad();drawPou();drawDsh();drawPSub();drawAcomp();if($('calMes'))$('calMes').value=S.mes;drawCalendar()}
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;const t=el.dataset;const r=rota(t.r);
+  const actionLabels={addp:['Rota','Colaborador adicionado'],disc:['Rota','Rascunho descartado'],tudo:['Prestação','Realizado conforme previsto'],aj:['Ajuste','Ajuste de rota iniciado'],noaj:['Ajuste','Ajuste de rota concluído'],reabrir:['Prestação','Prestação reaberta'],cancelr:['Rota','Rota cancelada'],uncancelr:['Rota','Rota reativada'],cancelp:['Rota','Colaborador retirado da rota'],uncancelp:['Rota','Colaborador reintegrado'],swapreal:['Ajuste','Substituição de colaborador'],delr:['Rota','Rota excluída'],delp:['Rota','Colaborador removido da rota'],saver:['Rota','Rota salva']};
   if(t.a==='open'){S.open=r.id}else if(t.a==='back'){S.open=null}else if(t.a==='addp'){addPessoa(r,t.p)}
   else if(t.a==='edr'){S.edit=r.id;S.nova=true;S.open=null;$('nz').value=r.zona;drawForm();const cs=r.destino.split(', '),ls=[...document.querySelectorAll('#nc input')];ls.forEach(x=>x.checked=cs.includes(x.value));$('no').value=cs.filter(c=>!ls.some(x=>x.value===c)).join(', ');$('ndt').value=r.data;$('ndv').value=r.volta||r.data;$('nturno').value=r.turno||'integral';hint();window.scrollTo(0,0)}
   else if(t.a==='pousval'){const x=S.pous.find(q=>q.nome===r.pousada);if(x)r.pessoas.forEach(p=>{if(!night(r))return;const v=p.quarto==='individual'?x.i:p.quarto==='dupla'?x.d/2:x.t/3;if(v)p.hospVal=Math.round(v*100)/100})}
@@ -627,6 +665,7 @@ document.addEventListener('click',e=>{
   else if(t.a==='aj'){r.pessoas.forEach(p=>{if(p.alimR===''){p.alimR=p.alim;p.hospR=night(r)?r.noites:''}});r.aj=true}
   else if(t.a==='noaj'){const pend=r.pessoas.filter(p=>(!semCusto(r)&&((p.alimVal!==''&&p.alimVal!=null&&num(p.alimVal)!==AL)||(p.hospVal!==''&&p.hospVal!=null&&num(p.hospVal)!==rate(r,p))))&&!String(p.justVal||'').trim());if(pend.length){alert('Informe uma justificativa para cada valor diferente do padrão: '+pend.map(p=>p.nome).join(', '));return}r.aj=false}
   else if(t.a==='reabrir'){r.pessoas.forEach(p=>{p.alimR='';p.hospR='';p.hospVal='';p.pagoVal='';p.pagoTipo='R$'});r.aj=false}
+  if(actionLabels[t.a])registrarHistorico(actionLabels[t.a][0],actionLabels[t.a][1],r?`${r.destino} · ${D(r.data)}${t.p?' · '+t.p:''}`:'');
   save();draw();
 });
 document.addEventListener('change',e=>{
@@ -634,6 +673,7 @@ document.addEventListener('change',e=>{
   const t=e.target.dataset,v=e.target.value;
   if(e.target.id==='et'){email();return}
   if(!t.f||LIVE.includes(t.f))return;
+  const rotaEditada=rota(t.r);registrarHistorico(t.f==='obs'||t.f==='pousada'?'Edição':'Prestação','Campo alterado',`${rotaEditada?.destino||'Rota'} · ${t.f}${t.p?' · '+t.p:''}`);
   if(t.f==='ent'){S.ent[ek(t.p)]=v===''?'':+v}
   else{
     const r=rota(t.r);if(t.f==='obs'){r.obs=v}else if(t.f==='pousada'){r.pousada=v}
@@ -653,7 +693,11 @@ document.addEventListener('input',e=>{
   const tt=$('rt'+r.id);if(tt)tt.textContent=totTxt(r);
   save();drawRes();email();drawPK();drawDsh();
 });
-function show(t,sb){['rot','cal','pre','dsh','cad'].forEach(id=>$(id).hidden=id!==t);if(sb)S.sub=sb;
+document.addEventListener('focusout',e=>{
+ const t=e.target.dataset;if(!LIVE.includes(t.f))return;
+ const r=rota(t.r);registrarHistorico('Prestação','Valor realizado editado',`${r?.destino||'Rota'} · ${t.p||''} · ${t.f}`);save();drawHistorico();
+});
+function show(t,sb){['rot','cal','pre','dsh','cad','hist'].forEach(id=>$(id).hidden=id!==t);if(sb)S.sub=sb;
   document.querySelectorAll('.top nav .mb').forEach(b=>b.setAttribute('aria-selected',b.dataset.t?b.dataset.t===t:!!b.parentNode.querySelector('[data-t="'+t+'"]')));save();draw()}
 document.addEventListener('click',e=>{const b=e.target.closest('.top nav button'),op=document.querySelector('.dm.open');
   if(!b){if(op)op.classList.remove('open');return}
@@ -661,6 +705,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.top nav button'
   if(op)op.classList.remove('open');show(b.dataset.t,b.dataset.s)});
 $('copysub').onclick=async()=>{try{await navigator.clipboard.writeText($('esub').value)}catch(e){$('esub').select();document.execCommand('copy')} $('cms').textContent='Assunto copiado.';setTimeout(()=>$('cms').textContent='',2500)};
 $('copy').onclick=async()=>{
+  registrarHistorico('Prestação','E-mail copiado',$('esub').value);save();
   try{await navigator.clipboard.writeText($('eb').value)}catch(e){$('eb').select();document.execCommand('copy')}
   $('cm').textContent='E-mail copiado.';setTimeout(()=>$('cm').textContent='',2500);
 };
@@ -724,11 +769,6 @@ function agg(kf,routes=RM()){const o={};routes.forEach(r=>r.pessoas.forEach(p=>{
 function tb2(o,l,routes=RM()){const ks=Object.keys(o).sort();if(!ks.length)return '<div class="empty">Sem dados no período selecionado.</div>';const t={n:0,a:0,h:0,p:0,re:0};
   return `<table><thead><tr><th>${l}</th><th class="n">Rotas</th><th class="n">Pessoas</th><th class="n">Alim.</th><th class="n">Hosp.</th><th class="n p">Solicitado</th><th class="n r">Gasto de fato</th></tr></thead><tbody>${ks.map(k=>{const x=o[k];['n','a','h','p','re'].forEach(y=>t[y]+=x[y]);return `<tr><td>${esc(k)}</td><td class="n">${x.r.size}</td><td class="n">${x.n}</td><td class="n">${x.a}</td><td class="n">${x.h}</td><td class="n p">${R(x.p)}</td><td class="n r">${R(x.re)}</td></tr>`}).join('')}</tbody><tfoot><tr><td>Total</td><td class="n">${routes.filter(r=>r.pessoas.length).length}</td><td class="n">${t.n}</td><td class="n">${t.a}</td><td class="n">${t.h}</td><td class="n p">${R(t.p)}</td><td class="n r">${R(t.re)}</td></tr></tfoot></table>`}
 function drawRzn(routes=RM()){$('rz1').innerHTML=tb2(agg(r=>r.zona+' · '+r.rotaNome,routes),'Zona · rota',routes);$('rz2').innerHTML=tb2(agg((r,p)=>P[p.nome],routes),'Centro de custo',routes)}
-$('xls').onclick=async()=>{const L=[['Ida','Volta','Zona','Rota','Destino','Colaborador','Centro de custo','Alim. prev.','Hosp. prev.','Quarto','Previsto','Alim. real.','Hosp. real.','Realizado']];
-  RM().forEach(r=>r.pessoas.forEach(p=>L.push([D(r.data),D(r.volta||r.data),r.zona,r.rotaNome,r.destino,p.nome,P[p.nome],p.alim,night(r)?r.noites:0,night(r)?p.quarto:'',prev(r,p),num(p.alimR),night(r)?num(p.hospR):0,real(r,p)])));
-  const t=L.map(x=>x.join('\t')).join('\n');try{await navigator.clipboard.writeText(t)}catch(err){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
-  $('xm').textContent=L.length>1?'Copiado! Cole no Excel.':'Não há dados no mês.';setTimeout(()=>$('xm').textContent='',3000)};
-
 function kpi(){const rs=RM(),ps=rs.flatMap(r=>r.pessoas.map(p=>[r,p])),S2=f=>sum(ps,([r,p])=>f(r,p));
   return{rs,ps,pp:new Set(ps.map(x=>x[1].nome)).size,sol:S2(prev),gas:S2(real),solc:S2((r,p)=>lanc(r,p)?prev(r,p):0),ok:rs.filter(feita).length,al:S2((r,p)=>p.alim),nt:S2((r,p)=>night(r)?r.noites:0),pg:S2(pagoDir),ex:S2(excesso)}}
 const card1=(l,v,sub,cls)=>`<div class="kc ${cls||''}"><small>${l}</small><b>${v}</b>${sub?`<span class="sub">${sub}</span>`:''}</div>`;
@@ -757,27 +797,35 @@ function drawDsh(){
   const ini=$('dashInicio').value||dm+'-01';
   const fim=$('dashFim').value||new Date(Number(dm.slice(0,4)),Number(dm.slice(5,7)),0).toISOString().slice(0,10);
   const monthRoutes=S.rotas.filter(r=>!r.draft&&!r.cancelada&&r.data&&r.data>=ini&&r.data<=fim);
-  const monthPeople=monthRoutes.flatMap(r=>r.pessoas.filter(p=>!p.cancelada).map(p=>[r,p]));
-  const total=(fn)=>sum(monthPeople,([r,p])=>fn(r,p));
-  const solicitado=total(prev),gasto=total(real),devolver=sum(saldoFinanceiro().filter(x=>x.saldo>0),x=>x.saldo);
-  $('dk').innerHTML=card1('Rotas no período',monthRoutes.length)+card1('Clientes atendidos',sum(monthRoutes,r=>num(r.clientes)))+card1('Gasto de fato',R(gasto),'rotas já lançadas','gas')+card1('Valor previsto',R(solicitado))+card1('Prestações concluídas',monthRoutes.filter(feita).length+' de '+monthRoutes.length);
-  const cityAgg={}; monthRoutes.forEach(r=>{const c=r.destino||'Cidade não informada';const x=cityAgg[c]=cityAgg[c]||{routes:0,people:0,clients:0,spent:0};x.routes++;x.people+=r.pessoas.filter(p=>!p.cancelada).length;x.clients+=num(r.clientes);x.spent+=sum(r.pessoas.filter(p=>!p.cancelada),p=>real(r,p));});
-  const costAgg={}; monthPeople.forEach(([r,p])=>{const c=P[p.nome]||'Centro não informado';costAgg[c]=(costAgg[c]||0)+real(r,p)});
-  $('dz').innerHTML=Object.keys(cityAgg).length?`<div class="scroll"><table><thead><tr><th>Cidade</th><th class="n">Rotas</th><th class="n">Clientes</th><th class="n r">Gasto</th></tr></thead><tbody>${Object.entries(cityAgg).sort((a,b)=>b[1].spent-a[1].spent).map(([c,x])=>`<tr><td>${esc(c)}</td><td class="n">${x.routes}</td><td class="n">${x.clients}</td><td class="n r">${R(x.spent)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Sem visitas registradas neste mês.</div>';
-  const costMax=Math.max(1,...Object.values(costAgg));$('dcc').innerHTML=Object.keys(costAgg).length?Object.entries(costAgg).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="br"><div class="bl">${esc(c)}</div><div class="bb"><div class="bg" style="width:${Math.max(v/costMax*70,.5)}%"></div><span>${R(v)}</span></div></div>`).join(''):'<div class="empty">Sem despesas neste mês.</div>';
-  const monthMap={}; monthRoutes.forEach(r=>{const m=r.data.slice(0,7);const x=monthMap[m]=monthMap[m]||{spent:0,planned:0,clients:0};x.spent+=sum(r.pessoas.filter(p=>!p.cancelada),p=>real(r,p));x.planned+=sum(r.pessoas.filter(p=>!p.cancelada),p=>prev(r,p));x.clients+=num(r.clientes)});
-  const months=Object.keys(monthMap).sort().slice(-12),maxSpent=Math.max(1,...months.map(m=>monthMap[m].spent));
-  $('dmo').innerHTML=months.length?months.slice().reverse().map(m=>{const x=monthMap[m],label=new Date(m+'-15T12:00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return `<button class="month-pick${m===dm?' active':''}" data-dash-month="${m}"><span><strong>${esc(label)}</strong><span class="month-track"><span class="month-fill" style="display:block;width:${Math.max(1,x.spent/maxSpent*100)}%"></span></span><small>${x.clients} cliente(s) atendido(s)</small></span><span class="month-value">${R(x.spent)}</span></button>`}).join(''):'<div class="empty">Ainda não há dados mensais.</div>';
-  $('dmo').querySelectorAll('[data-dash-month]').forEach(b=>b.onclick=()=>{const m=b.dataset.dashMonth;S.dashMes=m;$('dashInicio').value=m+'-01';$('dashFim').value=new Date(Number(m.slice(0,4)),Number(m.slice(5,7)),0).toISOString().slice(0,10);drawDsh()});
-  const label=ini.split('-').reverse().join('/')+' a '+fim.split('-').reverse().join('/');$('dmesLabel').textContent=label;
-  const routeCount=monthRoutes.length,clientCount=sum(monthRoutes,r=>num(r.clientes));
-  $('dmesKpis').innerHTML=card1('Cidades visitadas',Object.keys(cityAgg).length)+card1('Rotas realizadas',routeCount)+card1('Clientes atendidos',clientCount)+card1('Despesas realizadas',R(gasto));
-  $('dmesCities').innerHTML=Object.keys(cityAgg).length?`<div class="scroll"><table><thead><tr><th>Cidade</th><th class="n">Rotas</th><th class="n">Colaboradores</th><th class="n">Clientes</th><th class="n r">Valor gasto</th></tr></thead><tbody>${Object.entries(cityAgg).sort((a,b)=>b[1].spent-a[1].spent).map(([c,x])=>`<tr><td><b>${esc(c)}</b></td><td class="n">${x.routes}</td><td class="n">${x.people}</td><td class="n">${x.clients}</td><td class="n r">${R(x.spent)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nenhuma cidade visitada registrada neste mês.</div>';
-  const visits=monthRoutes.slice().sort((a,b)=>a.data.localeCompare(b.data));
-  $('dmesVisits').innerHTML=visits.length?`<div class="scroll"><table><thead><tr><th>Data</th><th>Cidade</th><th>Colaboradores</th><th class="n">Clientes atendidos</th><th class="n r">Gasto</th></tr></thead><tbody>${visits.map(r=>`<tr><td>${D(r.data)}${r.volta&&r.volta!==r.data?' a '+D(r.volta):''}</td><td>${esc(r.destino||'—')}</td><td>${esc(r.pessoas.filter(p=>!p.cancelada).map(p=>p.nome).join(', ')||'—')}</td><td class="n">${num(r.clientes)}</td><td class="n r">${R(sum(r.pessoas.filter(p=>!p.cancelada),p=>real(r,p)))}</td></tr>`).join('')}</tbody></table></div><p class="hint">O campo “Clientes atendidos” utiliza a quantidade registrada no acompanhamento das rotas. O sistema ainda não possui cadastro nominal dos clientes visitados.</p>`:'<div class="empty">Nenhuma visita registrada neste mês.</div>';
-  const C={};monthRoutes.forEach(r=>{if(r.pousada)C[r.pousada]=(C[r.pousada]||0)+r.pessoas.filter(p=>!p.cancelada).length});const top=Object.keys(C).sort((a,b)=>C[b]-C[a]).slice(0,5);
-  $('dpou').innerHTML=top.length?top.map(n=>{const p=S.pous.find(x=>x.nome===n);return `<div class="rc-f" style="border:0;padding:6px 0"><span><b>${esc(n)}</b><div class="sub">${p?esc(p.cid):''}</div></span><span class="tag">${C[n]} hospedagem(ns)-pessoa</span></div>`}).join(''):'<div class="empty">Escolha a pousada ao montar as rotas para ver o ranking.</div>';
-  drawRzn(monthRoutes);
+  const completed=monthRoutes.filter(feita);
+  const completedPeople=completed.flatMap(r=>r.pessoas.filter(p=>!p.cancelada).map(p=>[r,p]));
+  const totalGasto=sum(completedPeople,([r,p])=>real(r,p));
+  const colaboradores=new Set(monthRoutes.flatMap(r=>r.pessoas.filter(p=>!p.cancelada).map(p=>p.nome))).size;
+  const clientes=sum(monthRoutes,r=>num(r.clientes));
+  $('dk').innerHTML=card1('Rotas no período',monthRoutes.length)+card1('Colaboradores em rota',colaboradores)+card1('Clientes atendidos',clientes)+card1('Despesas realizadas',R(totalGasto));
+
+  const cityAgg={};
+  monthRoutes.forEach(r=>{
+    const city=r.destino||'Cidade não informada';
+    const x=cityAgg[city]=cityAgg[city]||{routes:0,people:0,clients:0,spent:0};
+    x.routes++;
+    x.people+=r.pessoas.filter(p=>!p.cancelada).length;
+    x.clients+=num(r.clientes);
+    if(feita(r))x.spent+=sum(r.pessoas.filter(p=>!p.cancelada),p=>real(r,p));
+  });
+  $('dz').innerHTML=Object.keys(cityAgg).length
+    ?`<div class="scroll"><table class="fit"><thead><tr><th style="text-align:left">Cidade</th><th class="n">Rotas</th><th class="n">Colaboradores</th><th class="n">Clientes</th><th class="n r">Despesas realizadas</th></tr></thead><tbody>${Object.entries(cityAgg).sort((a,b)=>b[1].spent-a[1].spent).map(([city,x])=>`<tr><td style="text-align:left"><b>${esc(city)}</b></td><td class="n">${x.routes}</td><td class="n">${x.people}</td><td class="n">${x.clients}</td><td class="n r">${R(x.spent)}</td></tr>`).join('')}</tbody></table></div>`
+    :'<div class="empty">Nenhuma rota registrada neste período.</div>';
+
+  const costAgg={};
+  completedPeople.forEach(([r,p])=>{
+    const center=P[p.nome]||'Centro não informado';
+    const x=costAgg[center]=costAgg[center]||{people:new Set(),spent:0};
+    x.people.add(p.nome);x.spent+=real(r,p);
+  });
+  $('dcc').innerHTML=Object.keys(costAgg).length
+    ?`<div class="scroll"><table class="fit"><thead><tr><th style="text-align:left">Centro de custo</th><th class="n">Colaboradores</th><th class="n r">Despesas realizadas</th></tr></thead><tbody>${Object.entries(costAgg).sort((a,b)=>b[1].spent-a[1].spent).map(([center,x])=>`<tr><td style="text-align:left"><b>${esc(center)}</b></td><td class="n">${x.people.size}</td><td class="n r">${R(x.spent)}</td></tr>`).join('')}</tbody></table></div>`
+    :'<div class="empty">Ainda não há prestações concluídas neste período.</div>';
 }
 
 startApp();
