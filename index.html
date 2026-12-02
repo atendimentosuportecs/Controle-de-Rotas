@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Controle de Rotas</title>
 <link rel="icon" type="image/png" href="/Controle-de-Rotas/favicon.png?v=3">
-<head>
+</head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Controle de Rotas</title>
@@ -375,7 +375,7 @@ const rateR=(r,p)=>p.hospVal===''||p.hospVal==null?rate(r,p):num(p.hospVal);cons
 const ek=c=>S.mes+'|'+c;const entregue=(c,g)=>S.ent[ek(c)]===''||S.ent[ek(c)]==null?g[c].p-g[c].pg:num(S.ent[ek(c)]);
 const who=p=>p.nome+(p.subDe?` (substitui ${p.subDe}${p.motivo?' - '+p.motivo:''})`:'');
 const realCell=(r,p)=>{const ex=excesso(r,p),pg=pagoDir(r,p);return `<div class="sub">${R(rAlim(r,p))} alim.${night(r)?' + '+R(rHosp(r,p))+' hosp.':''}</div><b>${R(real(r,p))}</b>${pg>0?`<div class="sub">Pago à pousada: ${R(pg)}</div>`:''}`};
-const totTxt=r=>{const f=x=>rTot(r,x),pg=f(pagoDir),ex=f(excesso);return 'Gasto de fato: '+R(f(real))+(pg?' · Pago direto à pousada: '+R(pg):'')};
+const totTxt=r=>{const f=x=>rTot(r,x),pg=f(pagoDir),ex=f(excesso);return 'Realizado: '+R(f(real))+(pg?' · Pago direto à pousada: '+R(pg):'')};
 const rTot=(r,f)=>sum(r.pessoas,p=>f(r,p));
 // Calcula cada rota e cada colaborador separadamente. Nunca compensa movimentos de rotas diferentes.
 const devolucaoColab=(r,p)=>{
@@ -393,8 +393,8 @@ function movimentosFinanceiros(){
  RM().forEach(r=>r.pessoas.forEach(p=>{
    const d=devolucaoColab(r,p),a=ressarcimentoColab(r,p);
    const base={nome:p.nome,cidade:r.destino,data:r.data,volta:r.volta||r.data,rotaId:r.id,previsto:prev(r,p),gasto:real(r,p),alimentacaoPrevista:vAlim(r,p),hospedagemPrevista:vHosp(r,p),alimentacaoReal:rAlim(r,p),hospedagemReal:rHosp(r,p),justificativa:p.justVal||p.motivo||'',motivoRota:r.cancelMotivo||'',motivoPessoa:p.cancelMotivo||''};
-   if(d)devolver.push({...base,tipo:'devolver',valor:d,motivo:r.cancelada?'Rota cancelada':p.cancelada?(p.cancelMotivo||'Não realizou a rota'):p.semAdiantamento?'Ajuste de rota sem adiantamento':'Gasto realizado abaixo do valor adiantado / valor não utilizado'});
-   if(a)ressarcir.push({...base,tipo:'receber',valor:a,motivo:p.semAdiantamento?'Realizou a rota sem adiantamento'+(p.subDe?' · substituiu '+p.subDe:''):'Gasto realizado acima do valor adiantado'});
+   if(d)devolver.push({...base,tipo:'devolver',valor:d,motivo:r.cancelada?'Rota cancelada':p.cancelada?(p.cancelMotivo||'Não realizou a rota'):p.semAdiantamento?'Ajuste de rota sem adiantamento':'Valor realizado abaixo do previsto / valor não utilizado'});
+   if(a)ressarcir.push({...base,tipo:'receber',valor:a,motivo:p.semAdiantamento?'Realizou a rota sem adiantamento'+(p.subDe?' · substituiu '+p.subDe:''):'Valor realizado acima do previsto'});
  }));
  return{devolver,ressarcir};
 }
@@ -525,13 +525,13 @@ function drawPre(){
     let corpo;
     if(!r.pessoas.length)corpo='<p class="hint">Esta rota ainda não tem colaboradores. Inclua em “Rotas do mês”.</p>';
     else if(!aj){
-      corpo=`<div class="scroll"><table class="fit prestation-table"><thead><tr><th>Pessoa</th><th class="p">Solicitado</th>${ok?'<th class="n r">Gasto de fato</th>':''}</tr></thead><tbody>${r.pessoas.map(p=>`<tr>${who2(p)}${sol(p)}${ok?`<td class="n r" data-rv="${r.id}|${esc(p.nome)}">${p.cancelada?'<b>R$ 0,00</b><div class="sub">Cancelado: '+esc(p.cancelMotivo||'')+'</div>':realCell(r,p)}</td>`:''}</tr>`).join('')}</tbody></table></div>
+      corpo=`<div class="scroll"><table class="fit prestation-table"><thead><tr><th>Pessoa</th><th class="p">Previsto</th>${ok?'<th class="n r">Realizado</th>':''}</tr></thead><tbody>${r.pessoas.map(p=>`<tr>${who2(p)}${sol(p)}${ok?`<td class="n r" data-rv="${r.id}|${esc(p.nome)}">${p.cancelada?'<b>R$ 0,00</b><div class="sub">Cancelado: '+esc(p.cancelMotivo||'')+'</div>':realCell(r,p)}</td>`:''}</tr>`).join('')}</tbody></table></div>
       <div class="pa">${ok?`<b class="ok">✓ Prestação concluída</b><button class="btn ghost sm" data-a="aj" ${id}>Houve ajuste</button><button class="btn ghost sm" data-a="reabrir" ${id}>Desfazer</button>`:`<button class="btn big prev-all" data-a="tudo" ${id}>✓ Realizado conforme previsto</button><button class="btn ghost" data-a="aj" ${id}>Houve ajuste</button>`}</div>`}
     else{
       const rows=r.pessoas.map(p=>{const pn=`data-p="${esc(p.nome)}"`;
         const candidatos=S.colabs.filter(c=>!r.pessoas.some(x=>x.nome===c.nome)).map(c=>`<option value="${esc(c.nome)}">${esc(c.nome)}</option>`).join('');
         return `<tr>${who2(p)}<td><select data-swap="${esc(p.nome)}" data-r="${r.id}"><option value="">Substituir por…</option>${candidatos}</select><input data-swapreason="${esc(p.nome)}" data-r="${r.id}" placeholder="Motivo da troca" style="width:100%;margin-top:4px"><button class="btn ghost sm" data-a="swapreal" data-r="${r.id}" data-p="${esc(p.nome)}">Confirmar troca</button></td>${sol(p)}<td class="r"><input class="q" type="number" min="0" value="${p.alimR}" ${p.cancelada?'disabled':''} data-f="alimR" ${id} ${pn} aria-label="Alimentações realizadas"></td><td class="r"><input class="q" type="number" min="0" step="0.01" value="${p.alimVal??''}" placeholder="${AL}" data-f="alimVal" ${id} ${pn} ${p.cancelada?'disabled':''} aria-label="Valor por alimentação"></td><td class="r"><input value="${esc(p.justVal||'')}" data-f="justVal" ${id} ${pn} ${p.cancelada?'disabled':''} placeholder="Justificativa" aria-label="Justificativa do ajuste"></td>${nn?`<td class="r"><input class="q" type="number" min="0" value="${p.hospR}" data-f="hospR" ${id} ${pn} ${p.cancelada?'disabled':''} aria-label="Noites realizadas"></td><td class="r"><input class="q" type="number" min="0" step="0.01" value="${p.hospVal??''}" placeholder="${rate(r,p)}" data-f="hospVal" ${id} ${pn} ${p.cancelada?'disabled':''} aria-label="Diária real por pessoa"></td><td class="r"><div class="pg2"><select data-f="pagoTipo" ${id} ${pn} ${p.cancelada?'disabled':''} aria-label="Tipo do pagamento direto"><option${p.pagoTipo!=='%'?' selected':''}>R$</option><option${p.pagoTipo==='%'?' selected':''}>%</option></select> <input class="q" type="number" min="0" step="0.01" value="${p.pagoVal??''}" placeholder="0" data-f="pagoVal" ${id} ${pn} ${p.cancelada?'disabled':''} aria-label="Valor pago direto à pousada"></div></td>`:''}<td class="n r" data-rv="${r.id}|${esc(p.nome)}">${p.cancelada?'<b>R$ 0,00</b>':realCell(r,p)}</td></tr>`}).join('');
-      const th=`<th>Pessoa</th><th>Troca no realizado</th><th class="p">Solicitado</th><th class="r">Alimentações<br>feitas</th><th class="r">Valor por refeição</th><th>Justificativa</th>${nn?'<th class="r">Noites<br>dormidas</th><th class="r">Diária real<br>(R$ por pessoa)</th><th class="r">Pago direto à pousada<br>(financeiro)</th>':''}<th class="n r">Gasto de fato</th>`;
+      const th=`<th>Pessoa</th><th>Troca no realizado</th><th class="p">Previsto</th><th class="r">Alimentações<br>feitas</th><th class="r">Valor por refeição</th><th>Justificativa</th>${nn?'<th class="r">Noites<br>dormidas</th><th class="r">Diária real<br>(R$ por pessoa)</th><th class="r">Pago direto à pousada<br>(financeiro)</th>':''}<th class="n r">Realizado</th>`;
       corpo=`<p class="hint" style="margin:0 0 10px">Os campos já vêm com o solicitado. Mude só o que foi diferente:<br>• <b>Alimentações / noites</b>: quantas foram de fato. Informe valor por refeição e justificativa quando houver diferença.${nn?'<br>• <b>Diária real</b>: informe se a pousada custou valor diferente da tarifa padrão e registre a justificativa.<br>• <b>Pago direto</b>: quanto o financeiro pagou à pousada, em R$ ou %.':''}</p>
       ${nn?`<div class="pz">${pousSel(r)}<button class="btn ghost sm" data-a="pousval" ${id}>Usar valores da pousada</button></div>`:''}
       <div class="scroll"><table class="fit"><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table></div>
@@ -586,7 +586,7 @@ function drawRes(){
 
   const rows=n.map(nm=>{const x=g[nm];Object.keys(A).forEach(k=>A[k]+=x[k]);
     return `<tr><td><b>${esc(nm)}</b></td><td class="p">${q(x.pa,x.pav)}</td><td class="p">${q(x.pn,x.ph)}</td><td class="p"><b>${R(x.p)}</b></td><td class="r">${q(x.ra,x.rav)}</td><td class="r">${q(x.rn,x.rh)}</td><td class="r"><b>${R(x.r)}</b></td><td class="n">${R(x.pg)}</td><td>${porMovimento(nm)}</td></tr>`}).join('');
-  $('res').innerHTML=`<table class="fit"><thead><tr><th rowspan="2">Colaborador</th><th colspan="3" class="p">Solicitado</th><th colspan="3" class="r">Gasto de fato</th><th rowspan="2" class="n">Pago direto<br>à pousada</th><th rowspan="2">Movimentações financeiras</th></tr><tr><th class="p">Alimentação</th><th class="p">Hospedagem</th><th class="p">Total</th><th class="r">Alimentação</th><th class="r">Hospedagem</th><th class="r">Total</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total do mês</td><td class="p">${q(A.pa,A.pav)}</td><td class="p">${q(A.pn,A.ph)}</td><td class="p">${R(A.p)}</td><td class="r">${q(A.ra,A.rav)}</td><td class="r">${q(A.rn,A.rh)}</td><td class="r">${R(A.r)}</td><td class="n">${R(A.pg)}</td><td><b>${R(totalDevolver)} a devolver</b></td></tr></tfoot></table>${ajustesMesHtml()}`;
+  $('res').innerHTML=`<table class="fit"><thead><tr><th rowspan="2">Colaborador</th><th colspan="3" class="p">Previsto</th><th colspan="3" class="r">Realizado</th><th rowspan="2" class="n">Pago direto<br>à pousada</th><th rowspan="2">Movimentações financeiras</th></tr><tr><th class="p">Alimentação</th><th class="p">Hospedagem</th><th class="p">Total</th><th class="r">Alimentação</th><th class="r">Hospedagem</th><th class="r">Total</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total do mês</td><td class="p">${q(A.pa,A.pav)}</td><td class="p">${q(A.pn,A.ph)}</td><td class="p">${R(A.p)}</td><td class="r">${q(A.ra,A.rav)}</td><td class="r">${q(A.rn,A.rh)}</td><td class="r">${R(A.r)}</td><td class="n">${R(A.pg)}</td><td><b>${R(totalDevolver)} a devolver</b></td></tr></tfoot></table>${ajustesMesHtml()}`;
 }
 
 const pl=(n,a,b)=>n+' '+(n===1?a:b);
@@ -717,7 +717,7 @@ let F={z:'',t:'',c:'',q:'',s:''};
 function filt(){return RA().filter(r=>(!F.z||r.zona===F.z)&&(!F.t||r.tipo===F.t)&&(!F.c||nomes(r).includes(F.c))&&(!F.q||r.destino.toLowerCase().includes(F.q.toLowerCase()))&&(!F.s||(F.s==='vazia'?!r.pessoas.length:F.s==='ok'?feita(r):r.pessoas.length>0&&!feita(r))))}
 function drawFil(){const o=(id,a,l)=>{const v=$(id).value;$(id).innerHTML='<option value="">'+l+'</option>'+a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')};o('fz',S.zonas.map(z=>z.nome),'Todas');o('fc',S.colabs.map(c=>c.nome),'Todos')}
 function drawRotas(){
-  $('tb').hidden=!!S.open;$('kp').hidden=!!S.open;{const k=kpi();$('kp').innerHTML=card1('Rotas no mês',k.rs.length)+card1('Colaboradores em rota',k.pp)+card1('Solicitado',R(k.sol),'','sol')+card1('Prestações concluídas',k.ok+' de '+k.rs.length)}$('np').hidden=!S.nova||!!S.open;$('nth').textContent=S.edit?'Editar rota':'Nova rota';$('addr').textContent=S.edit?'Salvar alterações':'Adicionar colaboradores →';
+  $('tb').hidden=!!S.open;$('kp').hidden=!!S.open;{const k=kpi();$('kp').innerHTML=card1('Rotas no mês',k.rs.length)+card1('Colaboradores em rota',k.pp)+card1('Previsto',R(k.sol),'','sol')+card1('Prestações concluídas',k.ok+' de '+k.rs.length)}$('np').hidden=!S.nova||!!S.open;$('nth').textContent=S.edit?'Editar rota':'Nova rota';$('addr').textContent=S.edit?'Salvar alterações':'Adicionar colaboradores →';
   if(S.open&&rota(S.open)){drawDet();return}
   S.open=null;const L=filt();
   $('lr').innerHTML=L.length?`<div class="rcs">${L.map(r=>`<article class="rc" data-a="open" data-r="${r.id}"><div class="rc-h"><div><b>${esc(r.destino)}</b><div class="sub">${esc(r.zona)} · ${esc(r.rotaNome)}</div></div>${r.cancelada?'<span class="tag b">Cancelada</span>':r.draft?'<span class="tag w">Rascunho</span>':tagP(r)}</div><div class="rc-m"><span>📅 ${dt(r)}</span><span>${r.turno&&r.turno!=='integral'?'Somente '+(r.turno==='manha'?'manhã':'tarde'):night(r)?'Dormir · '+r.noites+(r.noites>1?' noites':' noite'):'Bate e volta'}</span></div><p class="rc-p">${esc(nomes(r).join(', '))||'<span class="hint">Nenhum colaborador ainda</span>'}</p><div class="rc-f"><b>${R(rTot(r,prev))}</b><span><button class="btn ghost sm" data-a="edr" data-r="${r.id}">Editar</button> <button class="btn sm" data-a="open" data-r="${r.id}">Abrir</button></span></div></article>`).join('')}</div><p class="hint"><b>${L.length} rota(s)</b> em ${MN()} · previsto ${R(sum(L,r=>rTot(r,prev)))}</p>`:'<div class="panel empty">Nenhuma rota encontrada em '+MN()+'. Use “+ Nova rota” para criar.</div>';
@@ -767,14 +767,14 @@ $('xpb').onclick=()=>{const t=$('xp').value,m=t.match(/(?:\+?55\s?)?\(?\d{2}\)?\
   $('ah').textContent=m||e?'Campos preenchidos. Confira antes de salvar.':'Não encontrei telefone nem endereço no texto.'};
 function agg(kf,routes=RM()){const o={};routes.forEach(r=>r.pessoas.forEach(p=>{const k=kf(r,p),x=o[k]=o[k]||{r:new Set(),n:0,a:0,h:0,p:0,re:0};x.r.add(r.id);x.n++;x.a+=p.alim;x.h+=night(r)?r.noites:0;x.p+=prev(r,p);x.re+=real(r,p)}));return o}
 function tb2(o,l,routes=RM()){const ks=Object.keys(o).sort();if(!ks.length)return '<div class="empty">Sem dados no período selecionado.</div>';const t={n:0,a:0,h:0,p:0,re:0};
-  return `<table><thead><tr><th>${l}</th><th class="n">Rotas</th><th class="n">Pessoas</th><th class="n">Alim.</th><th class="n">Hosp.</th><th class="n p">Solicitado</th><th class="n r">Gasto de fato</th></tr></thead><tbody>${ks.map(k=>{const x=o[k];['n','a','h','p','re'].forEach(y=>t[y]+=x[y]);return `<tr><td>${esc(k)}</td><td class="n">${x.r.size}</td><td class="n">${x.n}</td><td class="n">${x.a}</td><td class="n">${x.h}</td><td class="n p">${R(x.p)}</td><td class="n r">${R(x.re)}</td></tr>`}).join('')}</tbody><tfoot><tr><td>Total</td><td class="n">${routes.filter(r=>r.pessoas.length).length}</td><td class="n">${t.n}</td><td class="n">${t.a}</td><td class="n">${t.h}</td><td class="n p">${R(t.p)}</td><td class="n r">${R(t.re)}</td></tr></tfoot></table>`}
+  return `<table><thead><tr><th>${l}</th><th class="n">Rotas</th><th class="n">Pessoas</th><th class="n">Alim.</th><th class="n">Hosp.</th><th class="n p">Previsto</th><th class="n r">Realizado</th></tr></thead><tbody>${ks.map(k=>{const x=o[k];['n','a','h','p','re'].forEach(y=>t[y]+=x[y]);return `<tr><td>${esc(k)}</td><td class="n">${x.r.size}</td><td class="n">${x.n}</td><td class="n">${x.a}</td><td class="n">${x.h}</td><td class="n p">${R(x.p)}</td><td class="n r">${R(x.re)}</td></tr>`}).join('')}</tbody><tfoot><tr><td>Total</td><td class="n">${routes.filter(r=>r.pessoas.length).length}</td><td class="n">${t.n}</td><td class="n">${t.a}</td><td class="n">${t.h}</td><td class="n p">${R(t.p)}</td><td class="n r">${R(t.re)}</td></tr></tfoot></table>`}
 function drawRzn(routes=RM()){$('rz1').innerHTML=tb2(agg(r=>r.zona+' · '+r.rotaNome,routes),'Zona · rota',routes);$('rz2').innerHTML=tb2(agg((r,p)=>P[p.nome],routes),'Centro de custo',routes)}
 function kpi(){const rs=RM(),ps=rs.flatMap(r=>r.pessoas.map(p=>[r,p])),S2=f=>sum(ps,([r,p])=>f(r,p));
   return{rs,ps,pp:new Set(ps.map(x=>x[1].nome)).size,sol:S2(prev),gas:S2(real),solc:S2((r,p)=>lanc(r,p)?prev(r,p):0),ok:rs.filter(feita).length,al:S2((r,p)=>p.alim),nt:S2((r,p)=>night(r)?r.noites:0),pg:S2(pagoDir),ex:S2(excesso)}}
 const card1=(l,v,sub,cls)=>`<div class="kc ${cls||''}"><small>${l}</small><b>${v}</b>${sub?`<span class="sub">${sub}</span>`:''}</div>`;
-function drawPK(){const k=kpi(),d=k.gas-k.solc,totalDevolver=sum(saldoFinanceiro().filter(x=>x.saldo>0),x=>x.saldo);$('pkc').innerHTML=card1('Solicitado',R(k.sol),'','sol')+card1('Gasto de fato',R(k.gas),'rotas já lançadas','gas')+card1('Diferença',R(Math.abs(d)),d>0?'a ressarcir':d<0?'a devolver':'sem diferença')+card1('Total a devolver',R(totalDevolver))+card1('Prestações concluídas',k.ok+' de '+k.rs.length)}
+function drawPK(){const k=kpi(),d=k.gas-k.solc,totalDevolver=sum(saldoFinanceiro().filter(x=>x.saldo>0),x=>x.saldo);$('pkc').innerHTML=card1('Previsto',R(k.sol),'','sol')+card1('Realizado',R(k.gas),'rotas já lançadas','gas')+card1('Diferença',R(Math.abs(d)),d>0?'a ressarcir':d<0?'a devolver':'sem diferença')+card1('Total a devolver',R(totalDevolver))+card1('Prestações concluídas',k.ok+' de '+k.rs.length)}
 function drawPSub(){drawPK();$('psn').innerHTML=[['rot','Prestação por rota'],['res','Resumo do mês'],['eml','E-mail ao financeiro']].map(([k,t])=>`<button class="chb${S.psub===k?' on':''}" data-k2="psub" data-v="${k}">${t}</button>`).join('');['rot','res','eml'].forEach(k=>$('pp-'+k).hidden=S.psub!==k)}
-function bars(rows){const mx=Math.max(1,...rows.flatMap(x=>[x[1],x[2]]));return rows.length?rows.map(([l,a,b])=>`<div class="br"><div class="bl">${esc(l)}</div><div class="bb"><div class="bs" style="width:${Math.max(a/mx*70,.5)}%"></div><span>${R(a)}</span></div><div class="bb"><div class="bg" style="width:${Math.max(b/mx*70,.5)}%"></div><span>${R(b)}</span></div></div>`).join('')+'<p class="hint"><i class="lg s"></i>Solicitado<i class="lg g"></i>Gasto de fato</p>':'<div class="empty">Sem dados no mês.</div>'}
+function bars(rows){const mx=Math.max(1,...rows.flatMap(x=>[x[1],x[2]]));return rows.length?rows.map(([l,a,b])=>`<div class="br"><div class="bl">${esc(l)}</div><div class="bb"><div class="bs" style="width:${Math.max(a/mx*70,.5)}%"></div><span>${R(a)}</span></div><div class="bb"><div class="bg" style="width:${Math.max(b/mx*70,.5)}%"></div><span>${R(b)}</span></div></div>`).join('')+'<p class="hint"><i class="lg s"></i>Previsto<i class="lg g"></i>Realizado</p>':'<div class="empty">Sem dados no mês.</div>'}
 
 function drawCalendar(){
  const el=$('calendarView');if(!el)return;const [yy,mm]=S.mes.split('-').map(Number),first=new Date(yy,mm-1,1),start=new Date(yy,mm-1,1-first.getDay()),today=new Date();
@@ -802,7 +802,7 @@ function drawDsh(){
   const totalGasto=sum(completedPeople,([r,p])=>real(r,p));
   const colaboradores=new Set(monthRoutes.flatMap(r=>r.pessoas.filter(p=>!p.cancelada).map(p=>p.nome))).size;
   const clientes=sum(monthRoutes,r=>num(r.clientes));
-  $('dk').innerHTML=card1('Rotas no período',monthRoutes.length)+card1('Colaboradores em rota',colaboradores)+card1('Clientes atendidos',clientes)+card1('Despesas realizadas',R(totalGasto));
+  $('dk').innerHTML=card1('Rotas no período',monthRoutes.length)+card1('Colaboradores em rota',colaboradores)+card1('Clientes atendidos',clientes)+card1('Realizado',R(totalGasto));
 
   const cityAgg={};
   monthRoutes.forEach(r=>{
@@ -814,7 +814,7 @@ function drawDsh(){
     if(feita(r))x.spent+=sum(r.pessoas.filter(p=>!p.cancelada),p=>real(r,p));
   });
   $('dz').innerHTML=Object.keys(cityAgg).length
-    ?`<div class="scroll"><table class="fit"><thead><tr><th style="text-align:left">Cidade</th><th class="n">Rotas</th><th class="n">Colaboradores</th><th class="n">Clientes</th><th class="n r">Despesas realizadas</th></tr></thead><tbody>${Object.entries(cityAgg).sort((a,b)=>b[1].spent-a[1].spent).map(([city,x])=>`<tr><td style="text-align:left"><b>${esc(city)}</b></td><td class="n">${x.routes}</td><td class="n">${x.people}</td><td class="n">${x.clients}</td><td class="n r">${R(x.spent)}</td></tr>`).join('')}</tbody></table></div>`
+    ?`<div class="scroll"><table class="fit"><thead><tr><th style="text-align:left">Cidade</th><th class="n">Rotas</th><th class="n">Colaboradores</th><th class="n">Clientes</th><th class="n r">Realizado</th></tr></thead><tbody>${Object.entries(cityAgg).sort((a,b)=>b[1].spent-a[1].spent).map(([city,x])=>`<tr><td style="text-align:left"><b>${esc(city)}</b></td><td class="n">${x.routes}</td><td class="n">${x.people}</td><td class="n">${x.clients}</td><td class="n r">${R(x.spent)}</td></tr>`).join('')}</tbody></table></div>`
     :'<div class="empty">Nenhuma rota registrada neste período.</div>';
 
   const costAgg={};
@@ -824,7 +824,7 @@ function drawDsh(){
     x.people.add(p.nome);x.spent+=real(r,p);
   });
   $('dcc').innerHTML=Object.keys(costAgg).length
-    ?`<div class="scroll"><table class="fit"><thead><tr><th style="text-align:left">Centro de custo</th><th class="n">Colaboradores</th><th class="n r">Despesas realizadas</th></tr></thead><tbody>${Object.entries(costAgg).sort((a,b)=>b[1].spent-a[1].spent).map(([center,x])=>`<tr><td style="text-align:left"><b>${esc(center)}</b></td><td class="n">${x.people.size}</td><td class="n r">${R(x.spent)}</td></tr>`).join('')}</tbody></table></div>`
+    ?`<div class="scroll"><table class="fit"><thead><tr><th style="text-align:left">Centro de custo</th><th class="n">Colaboradores</th><th class="n r">Realizado</th></tr></thead><tbody>${Object.entries(costAgg).sort((a,b)=>b[1].spent-a[1].spent).map(([center,x])=>`<tr><td style="text-align:left"><b>${esc(center)}</b></td><td class="n">${x.people.size}</td><td class="n r">${R(x.spent)}</td></tr>`).join('')}</tbody></table></div>`
     :'<div class="empty">Ainda não há prestações concluídas neste período.</div>';
 }
 
