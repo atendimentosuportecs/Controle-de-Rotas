@@ -187,6 +187,22 @@ th.p{background:#bfc6cf;color:#222a33}th.r{background:#dde1e6;color:#222a33}
 .month-pick strong{font-size:13px}.month-pick small{color:var(--mut);font-size:11px}
 .month-pick .month-value{font-weight:700;font-size:13px;white-space:nowrap}
 @media(max-width:650px){.month-pick{padding:8px}.month-pick .month-value{font-size:12px}}
+
+/* Ajustes solicitados: filtros compactos e separados da criação de rota */
+.routes-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.routes-toolbar h2{font-size:17px;margin:0}
+.filters-panel{background:#f0f1f3;border:1px solid #e1e3e6;border-radius:11px;padding:12px 14px;margin-bottom:16px}
+.filters-heading{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;color:#343a40;font-size:13px}
+.filters-heading span{font-size:11px;color:#737b84}
+.filters-panel .fil{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.filters-panel label{font-size:12px;color:#626b75}
+.filters-panel select,.filters-panel input{padding:7px 9px;background:#fff;border-color:#d9dde2;font-size:13px}
+.filters-panel .fil label:last-child{max-width:220px}
+.pa .cancel-route{min-height:0;padding:6px 11px;font-size:13px;border-radius:7px}
+.history-filters{max-width:260px}
+.add-unplanned{align-items:end;margin:12px 0}
+.add-unplanned label{min-width:240px;max-width:360px}
+@media(max-width:600px){.routes-toolbar{align-items:center}.filters-panel .fil{grid-template-columns:repeat(2,minmax(0,1fr))}.filters-panel .fil label:last-child{max-width:none;grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -205,8 +221,8 @@ th.p{background:#bfc6cf;color:#222a33}th.r{background:#dde1e6;color:#222a33}
 
 <section id="rot">
   <div id="kp" class="kcs"></div>
-  <div id="tb" class="panel"><div class="rh"><h2 style="margin:0">Rotas do mês</h2><button class="btn" id="bn">+ Nova rota</button></div>
-  <div class="row" style="margin:0 0 8px"><b>🔎 Filtros</b></div><div class="fil"><label>Zona<select id="fz"></select></label><label>Tipo<select id="ft"><option value="">Todos</option><option value="bate">Bate e volta</option><option value="pernoite">Para dormir</option></select></label><label>Colaborador<select id="fc"></select></label><label>Prestação<select id="fs"><option value="">Todas</option><option value="vazia">Sem pessoas</option><option value="pend">Pendente</option><option value="ok">Feita</option></select></label><label>Buscar cidade<input id="fq" placeholder="Ex.: Itapipoca"></label></div></div>
+  <div class="routes-toolbar"><h2>Rotas do mês</h2><button class="btn" id="bn">+ Nova rota</button></div>
+  <div id="tb" class="filters-panel"><div class="filters-heading"><b>⌕ Filtros</b><span>Encontre uma rota rapidamente</span></div><div class="fil"><label>Zona<select id="fz"></select></label><label>Tipo<select id="ft"><option value="">Todos</option><option value="bate">Bate e volta</option><option value="pernoite">Para dormir</option></select></label><label>Colaborador<select id="fc"></select></label><label>Prestação<select id="fs"><option value="">Todas</option><option value="vazia">Sem pessoas</option><option value="pend">Pendente</option><option value="ok">Concluída</option></select></label><label>Buscar cidade<input id="fq" placeholder="Ex.: Itapipoca"></label></div></div>
   <div class="panel" id="np" hidden>
     <h2 id="nth">Nova rota</h2>
     <div class="form">
@@ -234,7 +250,7 @@ th.p{background:#bfc6cf;color:#222a33}th.r{background:#dde1e6;color:#222a33}
 
 <section id="hist" hidden>
   <div class="panel"><div class="rh"><h2 style="margin:0">Histórico de atividades</h2><span class="hint">Registro de alterações realizadas pelos usuários</span></div>
-  <div class="fil" style="margin-bottom:12px"><label>Usuário<select id="histUser"><option value="">Todos</option></select></label><label>Tipo de atividade<select id="histType"><option value="">Todas</option><option value="Rota">Rotas</option><option value="Ajuste">Ajustes de rota</option><option value="Prestação">Prestação de contas</option><option value="Edição">Edições</option></select></label></div>
+  <div class="fil history-filters" style="margin-bottom:12px"><label>Usuário<select id="histUser"><option value="">Todos</option></select></label></div>
   <div id="historyList"></div></div>
 </section>
 
@@ -374,7 +390,7 @@ const rAlim=(r,p)=>semCusto(r)?0:num(p.alimR)*alimRate(p);
 const rateR=(r,p)=>p.hospVal===''||p.hospVal==null?rate(r,p):num(p.hospVal);const rHosp=(r,p)=>night(r)&&!semCusto(r)&&!p.semHospedagem&&p.quarto!=='sem'?rateR(r,p)*num(p.hospR):0;const excesso=(r,p)=>night(r)&&!semCusto(r)&&!p.semHospedagem&&p.quarto!=='sem'?Math.max(0,(rateR(r,p)-rate(r,p))*num(p.hospR)):0;const pagoDir=(r,p)=>(r.cancelada||p.cancelada)||!night(r)||semCusto(r)||p.semHospedagem||p.quarto==='sem'?0:p.pagoTipo==='%'?num(p.pagoVal)/100*(p.hospR!==''?rHosp(r,p):vHosp(r,p)):num(p.pagoVal);const LIVE=['alimR','hospR','hospVal','alimVal','justVal','pagoVal'];
 const ek=c=>S.mes+'|'+c;const entregue=(c,g)=>S.ent[ek(c)]===''||S.ent[ek(c)]==null?g[c].p-g[c].pg:num(S.ent[ek(c)]);
 const who=p=>p.nome+(p.subDe?` (substitui ${p.subDe}${p.motivo?' - '+p.motivo:''})`:'');
-const realCell=(r,p)=>{const ex=excesso(r,p),pg=pagoDir(r,p);return `<div class="sub">${R(rAlim(r,p))} alim.${night(r)?' + '+R(rHosp(r,p))+' hosp.':''}</div><b>${R(real(r,p))}</b>${pg>0?`<div class="sub">Pago à pousada: ${R(pg)}</div>`:''}`};
+const realCell=(r,p)=>{const ex=excesso(r,p),pg=pagoDir(r,p);return `<div class="sub">${R(rAlim(r,p))} alim.${night(r)?' + '+R(rHosp(r,p))+' hosp.':''}</div><b>${R(real(r,p))}</b>${pg>0?`<div class="sub">Pago pelo Financeiro à pousada: ${R(pg)}</div>`:''}`};
 const totTxt=r=>{const f=x=>rTot(r,x),pg=f(pagoDir),ex=f(excesso);return 'Realizado: '+R(f(real))+(pg?' · Pago direto à pousada: '+R(pg):'')};
 const rTot=(r,f)=>sum(r.pessoas,p=>f(r,p));
 // Calcula cada rota e cada colaborador separadamente. Nunca compensa movimentos de rotas diferentes.
@@ -475,9 +491,16 @@ function setPar(r,p,nome,slot){
   const g=[p.nome,...names];g.forEach(n=>{const x=r.pessoas.find(y=>y.nome===n),o=g.filter(m=>m!==n);x.par=o[0]||'';x.par2=o[1]||'';x.quarto=want})
 }
 function delPessoa(r,nome){
-  const p=r.pessoas.find(x=>x.nome===nome);setQuarto(r,p,'individual');
-  r.pessoas=r.pessoas.filter(x=>x.nome!==nome);
-}
+   const p=r.pessoas.find(x=>x.nome===nome);if(!p)return;setQuarto(r,p,'individual');
+   r.pessoas=r.pessoas.filter(x=>x.nome!==nome);
+ }
+ function individualizarParceiroCancelado(r,p){
+   // Se uma pessoa da dupla não vai mais, quem permaneceu passa a usar tarifa individual.
+   const parceiros=[p.par,p.par2].filter(Boolean);
+   const pousada=S.pous.find(x=>x.nome===r.pousada);
+   parceiros.forEach(nome=>{const colega=r.pessoas.find(x=>x.nome===nome&&!x.cancelada);if(colega){ungroup(r,colega);colega.quarto='individual';colega.hospVal=pousada&&pousada.i?Number(pousada.i):'';colega.pagoVal='';colega.pagoTipo='R$';}});
+   p.par='';p.par2='';p.parExterno='';
+ }
 
 function nameCell(r,p){
   if(TR&&TR.r==r.id&&TR.p===p.nome){
@@ -526,18 +549,19 @@ function drawPre(){
     if(!r.pessoas.length)corpo='<p class="hint">Esta rota ainda não tem colaboradores. Inclua em “Rotas do mês”.</p>';
     else if(!aj){
       corpo=`<div class="scroll"><table class="fit prestation-table"><thead><tr><th>Pessoa</th><th class="p">Previsto</th>${ok?'<th class="n r">Realizado</th>':''}</tr></thead><tbody>${r.pessoas.map(p=>`<tr>${who2(p)}${sol(p)}${ok?`<td class="n r" data-rv="${r.id}|${esc(p.nome)}">${p.cancelada?'<b>R$ 0,00</b><div class="sub">Cancelado: '+esc(p.cancelMotivo||'')+'</div>':realCell(r,p)}</td>`:''}</tr>`).join('')}</tbody></table></div>
-      <div class="pa">${ok?`<b class="ok">✓ Prestação concluída</b><button class="btn ghost sm" data-a="aj" ${id}>Houve ajuste</button><button class="btn ghost sm" data-a="reabrir" ${id}>Desfazer</button>`:`<button class="btn big prev-all" data-a="tudo" ${id}>✓ Realizado conforme previsto</button><button class="btn ghost" data-a="aj" ${id}>Houve ajuste</button>`}</div>`}
+      <div class="pa">${ok?`<b class="ok">✓ Prestação concluída</b><button class="btn ghost sm" data-a="aj" ${id}>Houve ajuste</button><button class="btn cancel-route sm" data-a="cancelr" ${id}>Cancelar rota</button><button class="btn ghost sm" data-a="reabrir" ${id}>Desfazer</button>`:`<button class="btn big prev-all" data-a="tudo" ${id}>✓ Realizado conforme previsto</button><button class="btn ghost sm" data-a="aj" ${id}>Houve ajuste</button><button class="btn cancel-route sm" data-a="cancelr" ${id}>Cancelar rota</button>`}</div>`}
     else{
       const rows=r.pessoas.map(p=>{const pn=`data-p="${esc(p.nome)}"`;
         const candidatos=S.colabs.filter(c=>!r.pessoas.some(x=>x.nome===c.nome)).map(c=>`<option value="${esc(c.nome)}">${esc(c.nome)}</option>`).join('');
         return `<tr>${who2(p)}<td><select data-swap="${esc(p.nome)}" data-r="${r.id}"><option value="">Substituir por…</option>${candidatos}</select><input data-swapreason="${esc(p.nome)}" data-r="${r.id}" placeholder="Motivo da troca" style="width:100%;margin-top:4px"><button class="btn ghost sm" data-a="swapreal" data-r="${r.id}" data-p="${esc(p.nome)}">Confirmar troca</button></td>${sol(p)}<td class="r"><input class="q" type="number" min="0" value="${p.alimR}" ${p.cancelada?'disabled':''} data-f="alimR" ${id} ${pn} aria-label="Alimentações realizadas"></td><td class="r"><input class="q" type="number" min="0" step="0.01" value="${p.alimVal??''}" placeholder="${AL}" data-f="alimVal" ${id} ${pn} ${p.cancelada?'disabled':''} aria-label="Valor por alimentação"></td><td class="r"><input value="${esc(p.justVal||'')}" data-f="justVal" ${id} ${pn} ${p.cancelada?'disabled':''} placeholder="Justificativa" aria-label="Justificativa do ajuste"></td>${nn?`<td class="r"><input class="q" type="number" min="0" value="${p.hospR}" data-f="hospR" ${id} ${pn} ${p.cancelada?'disabled':''} aria-label="Noites realizadas"></td><td class="r"><input class="q" type="number" min="0" step="0.01" value="${p.hospVal??''}" placeholder="${rate(r,p)}" data-f="hospVal" ${id} ${pn} ${p.cancelada?'disabled':''} aria-label="Diária real por pessoa"></td><td class="r"><div class="pg2"><select data-f="pagoTipo" ${id} ${pn} ${p.cancelada?'disabled':''} aria-label="Tipo do pagamento direto"><option${p.pagoTipo!=='%'?' selected':''}>R$</option><option${p.pagoTipo==='%'?' selected':''}>%</option></select> <input class="q" type="number" min="0" step="0.01" value="${p.pagoVal??''}" placeholder="0" data-f="pagoVal" ${id} ${pn} ${p.cancelada?'disabled':''} aria-label="Valor pago direto à pousada"></div></td>`:''}<td class="n r" data-rv="${r.id}|${esc(p.nome)}">${p.cancelada?'<b>R$ 0,00</b>':realCell(r,p)}</td></tr>`}).join('');
-      const th=`<th>Pessoa</th><th>Troca no realizado</th><th class="p">Previsto</th><th class="r">Alimentações<br>feitas</th><th class="r">Valor por refeição</th><th>Justificativa</th>${nn?'<th class="r">Noites<br>dormidas</th><th class="r">Diária real<br>(R$ por pessoa)</th><th class="r">Pago direto à pousada<br>(financeiro)</th>':''}<th class="n r">Realizado</th>`;
-      corpo=`<p class="hint" style="margin:0 0 10px">Os campos já vêm com o solicitado. Mude só o que foi diferente:<br>• <b>Alimentações / noites</b>: quantas foram de fato. Informe valor por refeição e justificativa quando houver diferença.${nn?'<br>• <b>Diária real</b>: informe se a pousada custou valor diferente da tarifa padrão e registre a justificativa.<br>• <b>Pago direto</b>: quanto o financeiro pagou à pousada, em R$ ou %.':''}</p>
+      const th=`<th>Pessoa</th><th>Troca no realizado</th><th class="p">Previsto</th><th class="r">Alimentações<br>feitas</th><th class="r">Valor por refeição</th><th>Justificativa</th>${nn?'<th class="r">Noites<br>dormidas</th><th class="r">Diária real<br>(R$ por pessoa)</th><th class="r">Pago pelo Financeiro<br>direto à pousada</th>':''}<th class="n r">Realizado</th>`;
+      corpo=`<p class="hint" style="margin:0 0 10px">Os campos já vêm com o solicitado. Mude só o que foi diferente:<br>• <b>Alimentações / noites</b>: quantas foram de fato. Informe valor por refeição e justificativa quando houver diferença.${nn?'<br>• <b>Diária real</b>: informe se a pousada custou valor diferente da tarifa padrão e registre a justificativa.<br>• <b>Pago pelo Financeiro</b>: informe o valor que o Financeiro pagou diretamente à pousada, sem passar pelo colaborador. Esse valor entra no cálculo do acerto.':''}</p>
+      <div class="add add-unplanned"><label>Incluir pessoa não prevista<select id="add-unplanned-${r.id}"><option value="">Selecione um colaborador…</option>${S.colabs.filter(c=>!r.pessoas.some(p=>p.nome===c.nome)).map(c=>`<option value="${esc(c.nome)}">${esc(c.nome)}</option>`).join('')}</select></label><button class="btn ghost sm" data-a="addunplanned" ${id}>+ Incluir na rota</button></div>
       ${nn?`<div class="pz">${pousSel(r)}<button class="btn ghost sm" data-a="pousval" ${id}>Usar valores da pousada</button></div>`:''}
       <div class="scroll"><table class="fit"><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="pa"><button class="btn complete-adjustments" data-a="noaj" ${id}>✓ Concluir ajustes</button><button class="btn ghost sm" data-a="tudo" ${id}>Voltar ao previsto</button></div>`}
+      <div class="pa"><button class="btn complete-adjustments" data-a="noaj" ${id}>✓ Concluir ajustes</button><button class="btn ghost sm" data-a="tudo" ${id}>Voltar ao previsto</button><button class="btn cancel-route sm" data-a="cancelr" ${id}>Cancelar rota</button></div>`}
     return `<div class="panel ${ok&&!aj?'st-ok':'st-pend'}"><div class="rh"><h3>Rota ${esc(r.destino)}<span class="tag">${dt(r)}</span>${r.cancelada?'<span class="tag b">Rota cancelada</span>':aj?'<span class="tag w">Em ajuste</span>':tagP(r)}</h3></div>${r.cancelada?`<p class="hint">Rota cancelada. A devolução dos valores adiantados será calculada automaticamente e compensada com valores que o colaborador tenha a receber no fechamento do mês. Motivo: ${esc(r.cancelMotivo||'Não informado')}.</p>`:corpo}
-    <div class="pa">${r.cancelada?`<button class="btn ghost sm" data-a="uncancelr" ${id}>Reativar rota</button>`:`<button class="btn cancel-route" data-a="cancelr" ${id}>Cancelar rota</button>`}</div>
+    ${r.cancelada?`<div class="pa"><button class="btn ghost sm" data-a="uncancelr" ${id}>Reativar rota</button></div>`:''}
     <label style="margin-top:12px">Observação<input value="${esc(r.obs)}" data-f="obs" ${id} placeholder="Ex.: pousada pediu 50% antecipado"></label>
     <div class="tot" id="rt${r.id}">${totTxt(r)}</div></div>`}).join('');
 }
@@ -561,7 +585,7 @@ function ajustesMesHtml(){
    if(difNo!==0)detalhes.push(`${difNo>0?'+':''}${difNo} diária(s) (${R(rHosp(r,p)-vHosp(r,p))})`);
    if(p.alimVal!==''&&p.alimVal!=null&&num(p.alimVal)!==AL)detalhes.push(`valor por refeição alterado para ${R(num(p.alimVal))}`);
    if(p.hospVal!==''&&p.hospVal!=null&&num(p.hospVal)!==rate(r,p))detalhes.push(`diária alterada para ${R(num(p.hospVal))}`);
-   if(pagoDir(r,p)>0)detalhes.push(`${R(pagoDir(r,p))} pago diretamente à pousada`);
+   if(pagoDir(r,p)>0)detalhes.push(`${R(pagoDir(r,p))} pago pelo Financeiro diretamente à pousada`);
    if(p.subDe)detalhes.push(`substituição de ${esc(p.subDe)} por ${esc(p.nome)}${p.motivo?' · '+esc(p.motivo):''}`);
    const devolve=devolucaoColab(r,p),recebe=ressarcimentoColab(r,p);
    if(devolve>0)detalhes.push(`valor a devolver: ${R(devolve)}`);
@@ -586,7 +610,7 @@ function drawRes(){
 
   const rows=n.map(nm=>{const x=g[nm];Object.keys(A).forEach(k=>A[k]+=x[k]);
     return `<tr><td><b>${esc(nm)}</b></td><td class="p">${q(x.pa,x.pav)}</td><td class="p">${q(x.pn,x.ph)}</td><td class="p"><b>${R(x.p)}</b></td><td class="r">${q(x.ra,x.rav)}</td><td class="r">${q(x.rn,x.rh)}</td><td class="r"><b>${R(x.r)}</b></td><td class="n">${R(x.pg)}</td><td>${porMovimento(nm)}</td></tr>`}).join('');
-  $('res').innerHTML=`<table class="fit"><thead><tr><th rowspan="2">Colaborador</th><th colspan="3" class="p">Previsto</th><th colspan="3" class="r">Realizado</th><th rowspan="2" class="n">Pago direto<br>à pousada</th><th rowspan="2">Movimentações financeiras</th></tr><tr><th class="p">Alimentação</th><th class="p">Hospedagem</th><th class="p">Total</th><th class="r">Alimentação</th><th class="r">Hospedagem</th><th class="r">Total</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total do mês</td><td class="p">${q(A.pa,A.pav)}</td><td class="p">${q(A.pn,A.ph)}</td><td class="p">${R(A.p)}</td><td class="r">${q(A.ra,A.rav)}</td><td class="r">${q(A.rn,A.rh)}</td><td class="r">${R(A.r)}</td><td class="n">${R(A.pg)}</td><td><b>${R(totalDevolver)} a devolver</b></td></tr></tfoot></table>${ajustesMesHtml()}`;
+  $('res').innerHTML=`<table class="fit"><thead><tr><th rowspan="2">Colaborador</th><th colspan="3" class="p">Previsto</th><th colspan="3" class="r">Realizado</th><th rowspan="2" class="n">Pago pelo Financeiro<br>à pousada</th><th rowspan="2">Movimentações financeiras</th></tr><tr><th class="p">Alimentação</th><th class="p">Hospedagem</th><th class="p">Total</th><th class="r">Alimentação</th><th class="r">Hospedagem</th><th class="r">Total</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total do mês</td><td class="p">${q(A.pa,A.pav)}</td><td class="p">${q(A.pn,A.ph)}</td><td class="p">${R(A.p)}</td><td class="r">${q(A.ra,A.rav)}</td><td class="r">${q(A.rn,A.rh)}</td><td class="r">${R(A.r)}</td><td class="n">${R(A.pg)}</td><td><b>${R(totalDevolver)} a devolver</b></td></tr></tfoot></table>${ajustesMesHtml()}`;
 }
 
 const pl=(n,a,b)=>n+' '+(n===1?a:b);
@@ -594,32 +618,34 @@ function linha(r,p,sol){
   const al=sol?p.alim:num(p.alimR),nt=sol?r.noites:num(p.hospR);
   const par=p.quarto!=='individual'&&(p.par||p.parExterno)?' com '+[p.par,p.par2,p.parExterno?'pessoa de outro setor: '+p.parExterno:''].filter(Boolean).join(' e '):'';
   const hs=night(r)?' + '+pl(nt,'hospedagem','hospedagens')+' ('+p.quarto+par+')':'';
-  const extra=!sol&&night(r)?(p.hospVal!==''&&p.hospVal!=null?' [diária real '+R(num(p.hospVal))+']':'')+(pagoDir(r,p)>0?' [pago direto à pousada: '+R(pagoDir(r,p))+']':''):'';
+  const extra=!sol&&night(r)?(p.hospVal!==''&&p.hospVal!=null?' [diária real '+R(num(p.hospVal))+']':'')+(pagoDir(r,p)>0?' [pago pelo Financeiro diretamente à pousada: '+R(pagoDir(r,p))+']':''):'';
   return `  • ${who(p)} (${P[p.nome]}): ${pl(al,'alimentação','alimentações')}${hs}${extra} = ${R(sol?prev(r,p):real(r,p))}`;
 }
 function email(){
- const sol=$('et').value==='sol',rs=RM().filter(r=>r.pessoas.length);
- if(!rs.length){$('esub').value='';$('eb').value='Crie rotas e adicione pessoas para gerar o e-mail.';return}
- const all=rs.flatMap(r=>r.pessoas.map(p=>[r,p]));
- const al=sum(all,([r,p])=>sol?vAlim(r,p):rAlim(r,p));
- const hs=sum(all,([r,p])=>sol?vHosp(r,p):rHosp(r,p));
- const porPessoa={};all.forEach(([r,p])=>{porPessoa[p.nome]=(porPessoa[p.nome]||0)+(sol?prev(r,p):real(r,p)-pagoDir(r,p))});
- if(sol){
-  const mes=MN().toLocaleUpperCase('pt-BR');
-  $('esub').value=`Solicitação de Verba para Rotas de CS - ${mes}`;
-  $('eb').value=`Bom dia!\n\nSolicito a liberação de verba para os colaboradores que irão realizar as Rotas de CS programadas para o mês de ${mes} conforme planejamento.\n\nResumo\n  Alimentação: ${R(al)}\n  Hospedagem: ${R(hs)}\n  Valor por colaborador:\n${Object.keys(porPessoa).sort().map(k=>`    - ${k}: ${R(porPessoa[k])}`).join('\n')}\n\nTotal solicitado: ${R(al+hs)}\n\nAtenciosamente,`;
- }else{
-  const devolucoes=saldoFinanceiro().filter(x=>x.saldo>0);
-  const totalDevolver=sum(devolucoes,x=>x.saldo);
-  const bloco=devolucoes.length
-   ? `\n\nResumo de valores a devolver ao Financeiro\n${devolucoes.map(x=>`  - ${x.nome}: ${R(x.saldo)}`).join('\n')}\n\nTotal a devolver: ${R(totalDevolver)}`
-   : '\n\nResumo\n  Não há valores a devolver ao Financeiro neste período.';
+  const sol=$('et').value==='sol',rs=RM().filter(r=>r.pessoas.length&&(sol||feita(r)));
+  if(!rs.length){$('esub').value='';$('eb').value='Crie rotas e adicione pessoas para gerar o e-mail.';return}
+  const all=rs.flatMap(r=>r.pessoas.map(p=>[r,p]));
+  if(sol){
+    const al=sum(all,([r,p])=>vAlim(r,p)),hs=sum(all,([r,p])=>vHosp(r,p)),porPessoa={};
+    all.forEach(([r,p])=>{porPessoa[p.nome]=(porPessoa[p.nome]||0)+prev(r,p)});
+    const mes=MN().toLocaleUpperCase('pt-BR');
+    $('esub').value=`Solicitação de Verba para Rotas de CS - ${mes}`;
+    $('eb').value=`Bom dia!\n\nSolicito a liberação de verba para os colaboradores que irão realizar as Rotas de CS programadas para ${mes}.\n\nRESUMO PREVISTO\nAlimentação: ${R(al)}\nHospedagem: ${R(hs)}\n\nVALOR POR COLABORADOR\n${Object.keys(porPessoa).sort().map(k=>`- ${k}: ${R(porPessoa[k])}`).join('\n')}\n\nTOTAL SOLICITADO: ${R(al+hs)}\n\nAtenciosamente,`;
+    return;
+  }
+  const rows=all.map(([r,p])=>({rota:r.destino,data:D(r.data),pessoa:p.nome,prev:prev(r,p),real:real(r,p),dif:real(r,p)-prev(r,p)}));
+  const totalPrev=sum(rows,x=>x.prev),totalReal=sum(rows,x=>x.real),fmt=v=>R(v);
+  const widths=[20,10,24,15,15,15],pad=(v,n)=>String(v).length>n?String(v).slice(0,n-1)+'…':String(v).padEnd(n,' ');
+  const header=['Rota','Data','Colaborador','Previsto','Realizado','Diferença'];
+  const line=a=>a.map((v,i)=>pad(v,widths[i])).join(' | ');
+  const table=[line(header),widths.map(n=>'-'.repeat(n)).join('-+-'),...rows.map(x=>line([x.rota,x.data,x.pessoa,fmt(x.prev),fmt(x.real),(x.dif>0?'+':'')+fmt(x.dif)])),widths.map(n=>'-'.repeat(n)).join('-+-'),line(['TOTAL','','',fmt(totalPrev),fmt(totalReal),(totalReal-totalPrev>0?'+':'')+fmt(totalReal-totalPrev)])].join('\n');
+  const mov=movimentosFinanceiros(),devolver=mov.devolver,ressarcir=mov.ressarcir;
+  const totalDevolver=sum(devolver,x=>x.valor),totalRessarcir=sum(ressarcir,x=>x.valor);
+  const blocoDevolver=devolver.length?devolver.map(x=>`- ${x.nome} · ${D(x.data)} · ${x.cidade}: ${R(x.valor)} (${x.motivo})`).join('\n'):'- Não há valores a devolver.';
+  const blocoRessarcir=ressarcir.length?ressarcir.map(x=>`- ${x.nome} · ${D(x.data)} · ${x.cidade}: ${R(x.valor)} (${x.motivo})`).join('\n'):'- Não há valores a ressarcir.';
   $('esub').value=`Prestação de Contas das Rotas de CS - ${MN().toLocaleUpperCase('pt-BR')}`;
-  $('eb').value=`Bom dia!\n\nSegue a prestação de contas das Rotas de CS realizadas no mês de ${MN()}.\n${bloco}\n\nAtenciosamente,`;
- }
+  $('eb').value=`Bom dia!\n\nSegue a prestação de contas das Rotas de CS realizadas no mês de ${MN()}.\n\nCOMPARATIVO — PREVISTO X REALIZADO\n${table}\n\nVALORES A DEVOLVER AO FINANCEIRO\n${blocoDevolver}\nTotal a devolver: ${R(totalDevolver)}\n\nVALORES A RESSARCIR AOS COLABORADORES\n${blocoRessarcir}\nTotal a ressarcir: ${R(totalRessarcir)}\n\nObservação: os valores de devolução e ressarcimento são apresentados separadamente para facilitar a conferência do Financeiro.\n\nAtenciosamente,`;
 }
-
-
 function drawAcomp(){
  const rs=RA().filter(r=>!r.draft);
  $('acompbody').innerHTML=rs.length?`<div class="scroll"><table class="acomp-table"><thead><tr><th>Data</th><th>Zona</th><th>Cidade</th><th>Quem vai do CS?</th><th>Carro</th><th>Quem dirige?</th><th>Turno</th><th>Clientes atendidos</th><th>Observações</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${D(r.data)}${r.volta&&r.volta!==r.data?' a '+D(r.volta):''}</td><td>${esc(r.zona||'')}</td><td>${esc(r.destino||'')}</td><td>${esc(r.pessoas.map(p=>p.nome).join(', '))}</td><td><input data-track="carro" data-r="${r.id}" value="${esc(r.carro||'')}" placeholder="Veículo"></td><td><input data-track="motorista" data-r="${r.id}" value="${esc(r.motorista||'')}" placeholder="Motorista"></td><td><select data-track="turno" data-r="${r.id}"><option value="integral"${(r.turno||'integral')==='integral'?' selected':''}>Manhã e tarde</option><option value="manha"${r.turno==='manha'?' selected':''}>Manhã</option><option value="tarde"${r.turno==='tarde'?' selected':''}>Tarde</option></select></td><td><input type="number" min="0" data-track="clientes" data-r="${r.id}" value="${r.clientes??''}" placeholder="0"></td><td><input data-track="obs" data-r="${r.id}" value="${esc(r.obs||'')}" placeholder="Observações da visita"></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">As rotas salvas do mês aparecerão aqui para acompanhamento.</div>';
@@ -636,18 +662,27 @@ document.addEventListener('click',e=>{
 });
 
 function drawHistorico(){
- const items=S.historico||[],u=$('histUser')?.value||'',t=$('histType')?.value||'';
- const users=[...new Set(items.map(x=>x.usuario).filter(Boolean))].sort();
+ const items=S.historico||[],u=$('histUser')?.value||'';
+ const relevantes=items.filter(x=>/Nova rota criada|Rota editada|Rota salva/i.test(x.acao||''));
+ const users=[...new Set(relevantes.map(x=>x.usuario).filter(Boolean))].sort();
  if($('histUser')){const old=$('histUser').value;$('histUser').innerHTML='<option value="">Todos</option>'+users.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');$('histUser').value=users.includes(old)?old:''}
- const list=items.filter(x=>(!u||x.usuario===u)&&(!t||x.tipo===t));
- $('historyList').innerHTML=list.length?`<div class="scroll"><table class="fit"><thead><tr><th>Data e hora</th><th>Usuário</th><th>Atividade</th><th>Ação</th><th>Detalhes</th></tr></thead><tbody>${list.map(x=>`<tr><td>${new Date(x.quando).toLocaleString('pt-BR')}</td><td><b>${esc(x.usuario)}</b></td><td>${esc(x.tipo)}</td><td>${esc(x.acao)}</td><td>${esc(x.detalhe||'—')}</td></tr>`).join('')}</tbody></table></div><p class="hint">${list.length} registro(s) exibido(s).</p>`:'<div class="empty">Nenhuma atividade encontrada.</div>';
+ const list=relevantes.filter(x=>!u||x.usuario===u);
+ $('historyList').innerHTML=list.length?`<div class="scroll"><table class="fit"><thead><tr><th>Data e hora</th><th>Usuário</th><th>Registro</th></tr></thead><tbody>${list.map(x=>`<tr><td>${new Date(x.quando).toLocaleString('pt-BR')}</td><td><b>${esc(x.usuario)}</b></td><td>${esc(x.acao)} · ${esc(x.detalhe||'')}</td></tr>`).join('')}</tbody></table></div><p class="hint">${list.length} registro(s) exibido(s).</p>`:'<div class="empty">Nenhuma criação, edição ou salvamento encontrado.</div>';
 }
-$('histUser')?.addEventListener('change',drawHistorico);$('histType')?.addEventListener('change',drawHistorico);
+$('histUser')?.addEventListener('change',drawHistorico);
 function draw(){drawHistorico();drawFil();drawRotas();drawPre();drawRes();email();drawCad();drawPou();drawDsh();drawPSub();drawAcomp();if($('calMes'))$('calMes').value=S.mes;drawCalendar()}
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;const t=el.dataset;const r=rota(t.r);
   const actionLabels={addp:['Rota','Colaborador adicionado'],disc:['Rota','Rascunho descartado'],tudo:['Prestação','Realizado conforme previsto'],aj:['Ajuste','Ajuste de rota iniciado'],noaj:['Ajuste','Ajuste de rota concluído'],reabrir:['Prestação','Prestação reaberta'],cancelr:['Rota','Rota cancelada'],uncancelr:['Rota','Rota reativada'],cancelp:['Rota','Colaborador retirado da rota'],uncancelp:['Rota','Colaborador reintegrado'],swapreal:['Ajuste','Substituição de colaborador'],delr:['Rota','Rota excluída'],delp:['Rota','Colaborador removido da rota'],saver:['Rota','Rota salva']};
   if(t.a==='open'){S.open=r.id}else if(t.a==='back'){S.open=null}else if(t.a==='addp'){addPessoa(r,t.p)}
+   else if(t.a==='addunplanned'){
+     const sel=$('add-unplanned-'+r.id),nome=sel?.value;
+     if(!nome){alert('Selecione um colaborador para incluir na rota.');return}
+     if(r.pessoas.some(p=>p.nome===nome)){alert('Este colaborador já está nesta rota.');return}
+     addPessoa(r,nome);const novo=r.pessoas[r.pessoas.length-1];
+     novo.semAdiantamento=true;novo.alimR=novo.alim;novo.hospR=night(r)?r.noites:'';novo.quarto='individual';
+     novo.justVal='Incluído após o planejamento, sem adiantamento prévio.';r.aj=true;
+   }
   else if(t.a==='edr'){S.edit=r.id;S.nova=true;S.open=null;$('nz').value=r.zona;drawForm();const cs=r.destino.split(', '),ls=[...document.querySelectorAll('#nc input')];ls.forEach(x=>x.checked=cs.includes(x.value));$('no').value=cs.filter(c=>!ls.some(x=>x.value===c)).join(', ');$('ndt').value=r.data;$('ndv').value=r.volta||r.data;$('nturno').value=r.turno||'integral';hint();window.scrollTo(0,0)}
   else if(t.a==='pousval'){const x=S.pous.find(q=>q.nome===r.pousada);if(x)r.pessoas.forEach(p=>{if(!night(r))return;const v=p.quarto==='individual'?x.i:p.quarto==='dupla'?x.d/2:x.t/3;if(v)p.hospVal=Math.round(v*100)/100})}
   else if(t.a==='saver'){if(r.pessoas.length){r.draft=false;S.open=null}}
@@ -656,7 +691,7 @@ document.addEventListener('click',e=>{
   else if(t.a==='delr'){S.rotas=S.rotas.filter(x=>x!==r);S.open=null}
   else if(t.a==='cancelr'){const motivo=prompt('Informe o motivo do cancelamento da rota:');if(motivo===null)return;if(!motivo.trim()){alert('Informe o motivo do cancelamento.');return}if(confirm('Cancelar esta rota? O sistema calculará automaticamente a devolução dos valores adiantados e compensará eventuais valores que o colaborador tenha a receber no fechamento do mês.')){r.cancelada=true;r.cancelMotivo=motivo.trim();r.pessoas.forEach(p=>{p.alimR='';p.hospR='';});r.aj=false}}
   else if(t.a==='uncancelr'){if(confirm('Reativar esta rota?')){r.cancelada=false;r.cancelMotivo='';r.pessoas.forEach(p=>{p.cancelada=false;p.cancelMotivo='';p.alimR='';p.hospR='';});r.aj=false}}
-  else if(t.a==='cancelp'){const p=r.pessoas.find(x=>x.nome===t.p);if(!p)return;const motivo=prompt('Informe o motivo pelo qual '+p.nome+' não realizou a rota:');if(motivo===null)return;if(!motivo.trim()){alert('Informe o motivo do cancelamento.');return}if(confirm('Confirmar que '+p.nome+' não realizou esta rota? O sistema calculará a devolução do valor adiantado e compensará eventual valor que a pessoa tenha a receber no fechamento do mês.')){p.cancelada=true;p.cancelMotivo=motivo.trim();p.alimR='';p.hospR='';p.hospVal='';p.alimVal='';p.pagoVal='';p.pagoTipo='R$';r.aj=true}}
+  else if(t.a==='cancelp'){const p=r.pessoas.find(x=>x.nome===t.p);if(!p)return;const motivo=prompt('Informe o motivo pelo qual '+p.nome+' não realizou a rota:');if(motivo===null)return;if(!motivo.trim()){alert('Informe o motivo do cancelamento.');return}if(confirm('Confirmar que '+p.nome+' não realizou esta rota? O sistema calculará a devolução do valor adiantado e compensará eventual valor que a pessoa tenha a receber no fechamento do mês.')){individualizarParceiroCancelado(r,p);p.cancelada=true;p.cancelMotivo=motivo.trim();p.alimR='';p.hospR='';p.hospVal='';p.alimVal='';p.pagoVal='';p.pagoTipo='R$';r.aj=true}}
   else if(t.a==='uncancelp'){const p=r.pessoas.find(x=>x.nome===t.p);if(p&&confirm('Reativar '+p.nome+' nesta rota?')){p.cancelada=false;p.cancelMotivo='';p.alimR='';p.hospR='';r.aj=true}}
   else if(t.a==='swapreal'){const p0=r.pessoas.find(x=>x.nome===t.p),sel=document.querySelector(`[data-swap="${CSS.escape(t.p)}"][data-r="${t.r}"]`),reason=document.querySelector(`[data-swapreason="${CSS.escape(t.p)}"][data-r="${t.r}"]`);if(p0&&sel&&sel.value){if(!reason||!reason.value.trim()){alert('Informe o motivo da troca.');return}const old=p0.nome,novo=sel.value,motivo=reason.value.trim();if(r.pessoas.some(x=>x.nome===novo)){alert('Essa pessoa já está nesta rota.');return}const quarto=p0.quarto||'individual',par=p0.par||'',par2=p0.par2||'';p0.cancelada=true;p0.cancelMotivo='Substituição: '+motivo;p0.substituidoPor=novo;p0.alimR='';p0.hospR='';p0.hospVal='';p0.alimVal='';p0.pagoVal='';p0.pagoTipo='R$';p0.par='';p0.par2='';p0.quarto='individual';addPessoa(r,novo);const pn=r.pessoas[r.pessoas.length-1];pn.subDe=old;pn.motivo=motivo;pn.semAdiantamento=true;pn.alimR=pn.alim;pn.hospR=night(r)?r.noites:'';pn.quarto=quarto;pn.par=par;pn.par2=par2;r.pessoas.forEach(x=>{if(x!==p0&&x!==pn){if(x.par===old)x.par=novo;if(x.par2===old)x.par2=novo}});TR=null}}else if(t.a==='trocar'){TR={r:t.r,p:t.p}}
   else if(t.a==='notr'){TR=null}
@@ -712,7 +747,7 @@ $('copy').onclick=async()=>{
 const RA=()=>S.rotas.filter(r=>(r.data||'').slice(0,7)===S.mes).sort((a,b)=>a.data.localeCompare(b.data));const RM=()=>RA().filter(r=>!r.draft);const lanc=(r,p)=>r.cancelada||p.cancelada||p.alimR!=='';
 const MN=()=>new Date(S.mes+'-15T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
 const feita=r=>!!r.cancelada||(r.pessoas.length>0&&r.pessoas.every(p=>p.cancelada||p.alimR!==''));
-const tagP=r=>r.pessoas.length?feita(r)?'<span class="tag o">Feita</span>':'<span class="tag w">Pendente</span>':'<span class="tag b">Sem pessoas</span>';
+const tagP=r=>r.pessoas.length?feita(r)?'<span class="tag o">Concluída</span>':'<span class="tag w">Pendente</span>':'<span class="tag b">Sem pessoas</span>';
 let F={z:'',t:'',c:'',q:'',s:''};
 function filt(){return RA().filter(r=>(!F.z||r.zona===F.z)&&(!F.t||r.tipo===F.t)&&(!F.c||nomes(r).includes(F.c))&&(!F.q||r.destino.toLowerCase().includes(F.q.toLowerCase()))&&(!F.s||(F.s==='vazia'?!r.pessoas.length:F.s==='ok'?feita(r):r.pessoas.length>0&&!feita(r))))}
 function drawFil(){const o=(id,a,l)=>{const v=$(id).value;$(id).innerHTML='<option value="">'+l+'</option>'+a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')};o('fz',S.zonas.map(z=>z.nome),'Todas');o('fc',S.colabs.map(c=>c.nome),'Todos')}
