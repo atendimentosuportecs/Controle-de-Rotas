@@ -203,6 +203,20 @@ th.p{background:#bfc6cf;color:#222a33}th.r{background:#dde1e6;color:#222a33}
 .add-unplanned{align-items:end;margin:12px 0}
 .add-unplanned label{min-width:240px;max-width:360px}
 @media(max-width:600px){.routes-toolbar{align-items:center}.filters-panel .fil{grid-template-columns:repeat(2,minmax(0,1fr))}.filters-panel .fil label:last-child{max-width:none;grid-column:1/-1}}
+
+/* Prévia do e-mail com tabela HTML pronta para colar no Outlook/Gmail */
+.email-preview{background:#fff;color:#252525;border:1px solid #e1e4e8;border-radius:10px;padding:22px;max-width:900px;font:14px/1.55 Arial,sans-serif;overflow-x:auto}
+.email-preview .mail-title{font-size:18px;font-weight:700;color:#b5121b;margin:0 0 14px}
+.email-preview .mail-table{width:100%;min-width:560px;border-collapse:collapse;margin:16px 0}
+.email-preview .mail-table th{background:#f1f2f4;color:#343a40;text-align:left;font-size:12px;padding:11px 10px;border:1px solid #e1e4e8}
+.email-preview .mail-table td{padding:11px 10px;border:1px solid #e1e4e8;font-size:13px;color:#30343a}
+.email-preview .mail-table td.money{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.email-preview .mail-table tr.total td{background:#f7f7f8;font-weight:700}
+.email-preview .mail-return{font-weight:700;color:#a51d25}
+.email-preview .mail-ok{font-weight:600;color:#287344}
+.email-preview .mail-foot{font-size:12px;color:#68717c;margin-top:16px}
+.email-plain{margin-top:12px;color:var(--mut);font-size:13px}
+.email-plain summary{cursor:pointer;font-weight:600;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -244,7 +258,7 @@ th.p{background:#bfc6cf;color:#222a33}th.r{background:#dde1e6;color:#222a33}
   <div id="psn" class="row" style="margin-bottom:14px"></div>
   <div id="pp-rot"><div id="lp"></div></div>
   <div id="pp-res" hidden><div class="panel"><h2>Resumo por colaborador</h2><div id="res"></div></div></div>
-  <div id="pp-eml" hidden><div class="panel"><div class="row"><label>Tipo de e-mail<select id="et"><option value="sol">Solicitação de valores</option><option value="pre">Prestação de contas</option></select></label></div><label>Assunto do e-mail<input id="esub" readonly></label><div class="row"><button class="btn ghost sm" id="copysub">Copiar assunto</button><span class="hint" id="cms"></span></div><label>Corpo do e-mail<textarea id="eb" readonly style="min-height:280px"></textarea></label><div class="row"><button class="btn" id="copy">Copiar corpo do e-mail</button><span class="hint" id="cm"></span></div></div></div>
+  <div id="pp-eml" hidden><div class="panel"><div class="row"><label>Tipo de e-mail<select id="et"><option value="sol">Solicitação de valores</option><option value="pre">Prestação de contas</option></select></label></div><label>Assunto do e-mail<input id="esub" readonly></label><div class="row"><button class="btn ghost sm" id="copysub">Copiar assunto</button><span class="hint" id="cms"></span></div><div class="row"><button class="btn" id="copy">Copiar e-mail formatado</button><span class="hint" id="cm"></span></div><div id="emailPreview" class="email-preview"></div><details class="email-plain"><summary>Ver versão em texto simples</summary><label>Corpo do e-mail<textarea id="eb" readonly style="min-height:180px"></textarea></label></details></div></div>
 </section>
 
 
@@ -452,8 +466,10 @@ $('addc').onclick=()=>{
 document.addEventListener('click',e=>{
   const t=e.target.dataset;if(!t.c)return;
   if(t.c==='delc'){const c=S.colabs[t.i];
-    if(S.rotas.some(r=>nomes(r).includes(c.nome))){$('ch').textContent=c.nome+' está em uma rota. Remova da rota antes de excluir o cadastro.';return}
-    S.colabs.splice(t.i,1);syncP()}
+    if(!c)return;
+    if(!confirm('Excluir o cadastro de '+c.nome+'? Os registros das rotas já salvas e o histórico de prestações serão preservados.'))return;
+    // Exclui somente o cadastro. Não altera rotas antigas nem seus registros financeiros.
+    S.colabs.splice(t.i,1);syncP();$('ch').textContent='Cadastro de '+c.nome+' excluído. Os registros das rotas foram preservados.'}
   else if(t.c==='delcid'){S.zonas[t.z].rotas[t.r].cidades.splice(t.k,1)}
   save();draw();drawForm();
 });
@@ -623,28 +639,55 @@ function linha(r,p,sol){
 }
 function email(){
   const sol=$('et').value==='sol',rs=RM().filter(r=>r.pessoas.length&&(sol||feita(r)));
-  if(!rs.length){$('esub').value='';$('eb').value='Crie rotas e adicione pessoas para gerar o e-mail.';return}
+  if(!rs.length){
+    $('esub').value='';
+    $('eb').value='Não há rotas com pessoas para gerar este e-mail.';
+    $('emailPreview').innerHTML='<p>Não há informações para exibir neste mês.</p>';
+    return;
+  }
   const all=rs.flatMap(r=>r.pessoas.map(p=>[r,p]));
+  const money=v=>R(v);
   if(sol){
     const al=sum(all,([r,p])=>vAlim(r,p)),hs=sum(all,([r,p])=>vHosp(r,p)),porPessoa={};
     all.forEach(([r,p])=>{porPessoa[p.nome]=(porPessoa[p.nome]||0)+prev(r,p)});
     const mes=MN().toLocaleUpperCase('pt-BR');
     $('esub').value=`Solicitação de Verba para Rotas de CS - ${mes}`;
-    $('eb').value=`Bom dia!\n\nSolicito a liberação de verba para os colaboradores que irão realizar as Rotas de CS programadas para ${mes}.\n\nRESUMO PREVISTO\nAlimentação: ${R(al)}\nHospedagem: ${R(hs)}\n\nVALOR POR COLABORADOR\n${Object.keys(porPessoa).sort().map(k=>`- ${k}: ${R(porPessoa[k])}`).join('\n')}\n\nTOTAL SOLICITADO: ${R(al+hs)}\n\nAtenciosamente,`;
+    const itens=Object.keys(porPessoa).sort().map(nome=>`<tr><td>${esc(nome)}</td><td class="money">${money(porPessoa[nome])}</td></tr>`).join('');
+    $('emailPreview').innerHTML=`<p>Bom dia!</p><p>Solicito a liberação de verba para as rotas de CS programadas para <b>${esc(MN())}</b>.</p><table class="mail-table"><thead><tr><th>Colaborador</th><th>Valor previsto</th></tr></thead><tbody>${itens}<tr class="total"><td>Total previsto</td><td class="money">${money(al+hs)}</td></tr></tbody></table><p>Alimentação: <b>${money(al)}</b><br>Hospedagem: <b>${money(hs)}</b></p><p>Atenciosamente,</p>`;
+    $('eb').value=`Bom dia!\n\nSolicito a liberação de verba para as rotas de CS programadas para ${MN()}.\n\n${Object.keys(porPessoa).sort().map(nome=>`${nome}: ${money(porPessoa[nome])}`).join('\n')}\n\nAlimentação: ${money(al)}\nHospedagem: ${money(hs)}\nTotal previsto: ${money(al+hs)}\n\nAtenciosamente,`;
     return;
   }
-  const rows=all.map(([r,p])=>({rota:r.destino,data:D(r.data),pessoa:p.nome,prev:prev(r,p),real:real(r,p),dif:real(r,p)-prev(r,p)}));
-  const totalPrev=sum(rows,x=>x.prev),totalReal=sum(rows,x=>x.real),fmt=v=>R(v);
-  const widths=[20,10,24,15,15,15],pad=(v,n)=>String(v).length>n?String(v).slice(0,n-1)+'…':String(v).padEnd(n,' ');
-  const header=['Rota','Data','Colaborador','Previsto','Realizado','Diferença'];
-  const line=a=>a.map((v,i)=>pad(v,widths[i])).join(' | ');
-  const table=[line(header),widths.map(n=>'-'.repeat(n)).join('-+-'),...rows.map(x=>line([x.rota,x.data,x.pessoa,fmt(x.prev),fmt(x.real),(x.dif>0?'+':'')+fmt(x.dif)])),widths.map(n=>'-'.repeat(n)).join('-+-'),line(['TOTAL','','',fmt(totalPrev),fmt(totalReal),(totalReal-totalPrev>0?'+':'')+fmt(totalReal-totalPrev)])].join('\n');
-  const mov=movimentosFinanceiros(),devolver=mov.devolver,ressarcir=mov.ressarcir;
-  const totalDevolver=sum(devolver,x=>x.valor),totalRessarcir=sum(ressarcir,x=>x.valor);
-  const blocoDevolver=devolver.length?devolver.map(x=>`- ${x.nome} · ${D(x.data)} · ${x.cidade}: ${R(x.valor)} (${x.motivo})`).join('\n'):'- Não há valores a devolver.';
-  const blocoRessarcir=ressarcir.length?ressarcir.map(x=>`- ${x.nome} · ${D(x.data)} · ${x.cidade}: ${R(x.valor)} (${x.motivo})`).join('\n'):'- Não há valores a ressarcir.';
+  const porPessoa={};
+  all.forEach(([r,p])=>{
+    const x=porPessoa[p.nome]||(porPessoa[p.nome]={nome:p.nome,previsto:0,realizado:0,devolver:0,ressarcir:0});
+    x.previsto+=prev(r,p);
+    x.realizado+=real(r,p);
+    x.devolver+=devolucaoColab(r,p);
+    x.ressarcir+=ressarcimentoColab(r,p);
+  });
+  const pessoas=Object.values(porPessoa).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  const totalPrev=sum(pessoas,x=>x.previsto),totalReal=sum(pessoas,x=>x.realizado);
+  const totalDev=sum(pessoas,x=>x.devolver),totalRess=sum(pessoas,x=>x.ressarcir);
+  const acerto=x=>x.devolver>x.ressarcir
+    ? `<span class="mail-return">Devolver ${money(x.devolver-x.ressarcir)}</span>`
+    : x.ressarcir>x.devolver
+      ? `<span class="mail-ok">Ressarcir ${money(x.ressarcir-x.devolver)}</span>`
+      : '<span class="mail-ok">Sem acerto financeiro</span>';
+  const linhasHtml=pessoas.map(x=>`<tr><td><b>${esc(x.nome)}</b></td><td class="money">${money(x.previsto)}</td><td class="money">${money(x.realizado)}</td><td>${acerto(x)}</td></tr>`).join('');
+  const totalLiquido=totalDev-totalRess;
+  const resumoAcerto=totalLiquido>0
+    ? `<span class="mail-return">Devolver ${money(totalLiquido)}</span>`
+    : totalLiquido<0
+      ? `<span class="mail-ok">Ressarcir ${money(Math.abs(totalLiquido))}</span>`
+      : '<span class="mail-ok">Sem acerto financeiro</span>';
+  const html=`<p>Bom dia!</p>
+    <p>Segue o resumo consolidado das rotas realizadas no mês de <b>${esc(MN())}</b>, por colaborador.</p>
+    <table class="mail-table"><thead><tr><th>Colaborador</th><th>Previsto no mês</th><th>Realizado no mês</th><th>Há valor a devolver ou a ressarcir?</th></tr></thead>
+    <tbody>${linhasHtml}<tr class="total"><td>Total do mês</td><td class="money">${money(totalPrev)}</td><td class="money">${money(totalReal)}</td><td>${resumoAcerto}</td></tr></tbody></table>
+    <p>Os valores de acerto financeiro, quando houver, estão indicados individualmente na última coluna.</p><p>Atenciosamente,</p>`;
+  $('emailPreview').innerHTML=html;
   $('esub').value=`Prestação de Contas das Rotas de CS - ${MN().toLocaleUpperCase('pt-BR')}`;
-  $('eb').value=`Bom dia!\n\nSegue a prestação de contas das Rotas de CS realizadas no mês de ${MN()}.\n\nCOMPARATIVO — PREVISTO X REALIZADO\n${table}\n\nVALORES A DEVOLVER AO FINANCEIRO\n${blocoDevolver}\nTotal a devolver: ${R(totalDevolver)}\n\nVALORES A RESSARCIR AOS COLABORADORES\n${blocoRessarcir}\nTotal a ressarcir: ${R(totalRessarcir)}\n\nObservação: os valores de devolução e ressarcimento são apresentados separadamente para facilitar a conferência do Financeiro.\n\nAtenciosamente,`;
+  $('eb').value=`Bom dia!\n\nSegue o resumo consolidado das rotas realizadas no mês de ${MN()}, por colaborador.\n\n${pessoas.map(x=>{const v=x.devolver-x.ressarcir;const ac=v>0?'Devolver: '+money(v):v<0?'Ressarcir: '+money(Math.abs(v)):'Sem acerto financeiro';return `${x.nome} | Previsto: ${money(x.previsto)} | Realizado: ${money(x.realizado)} | ${ac}`}).join('\n')}\n\nTOTAL DO MÊS | Previsto: ${money(totalPrev)} | Realizado: ${money(totalReal)} | Devolver: ${money(totalDev)} | Ressarcir: ${money(totalRess)} | Saldo: ${totalLiquido>0?'Devolver '+money(totalLiquido):totalLiquido<0?'Ressarcir '+money(Math.abs(totalLiquido)):'Sem acerto financeiro'}\n\nAtenciosamente,`;
 }
 function drawAcomp(){
  const rs=RA().filter(r=>!r.draft);
@@ -663,17 +706,17 @@ document.addEventListener('click',e=>{
 
 function drawHistorico(){
  const items=S.historico||[],u=$('histUser')?.value||'';
- const relevantes=items.filter(x=>/Nova rota criada|Rota editada|Rota salva/i.test(x.acao||''));
+ const relevantes=items.filter(x=>/Nova rota criada|Rota editada|Rota salva|Prestação de contas realizada/i.test(x.acao||''));
  const users=[...new Set(relevantes.map(x=>x.usuario).filter(Boolean))].sort();
  if($('histUser')){const old=$('histUser').value;$('histUser').innerHTML='<option value="">Todos</option>'+users.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');$('histUser').value=users.includes(old)?old:''}
  const list=relevantes.filter(x=>!u||x.usuario===u);
- $('historyList').innerHTML=list.length?`<div class="scroll"><table class="fit"><thead><tr><th>Data e hora</th><th>Usuário</th><th>Registro</th></tr></thead><tbody>${list.map(x=>`<tr><td>${new Date(x.quando).toLocaleString('pt-BR')}</td><td><b>${esc(x.usuario)}</b></td><td>${esc(x.acao)} · ${esc(x.detalhe||'')}</td></tr>`).join('')}</tbody></table></div><p class="hint">${list.length} registro(s) exibido(s).</p>`:'<div class="empty">Nenhuma criação, edição ou salvamento encontrado.</div>';
+ $('historyList').innerHTML=list.length?`<div class="scroll"><table class="fit"><thead><tr><th>Data e hora</th><th>Usuário</th><th>Registro</th></tr></thead><tbody>${list.map(x=>`<tr><td>${new Date(x.quando).toLocaleString('pt-BR')}</td><td><b>${esc(x.usuario)}</b></td><td>${esc(x.acao)} · ${esc(x.detalhe||'')}</td></tr>`).join('')}</tbody></table></div><p class="hint">${list.length} registro(s) exibido(s).</p>`:'<div class="empty">Nenhuma criação, edição, salvamento ou prestação de contas encontrada.</div>';
 }
 $('histUser')?.addEventListener('change',drawHistorico);
 function draw(){drawHistorico();drawFil();drawRotas();drawPre();drawRes();email();drawCad();drawPou();drawDsh();drawPSub();drawAcomp();if($('calMes'))$('calMes').value=S.mes;drawCalendar()}
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;const t=el.dataset;const r=rota(t.r);
-  const actionLabels={addp:['Rota','Colaborador adicionado'],disc:['Rota','Rascunho descartado'],tudo:['Prestação','Realizado conforme previsto'],aj:['Ajuste','Ajuste de rota iniciado'],noaj:['Ajuste','Ajuste de rota concluído'],reabrir:['Prestação','Prestação reaberta'],cancelr:['Rota','Rota cancelada'],uncancelr:['Rota','Rota reativada'],cancelp:['Rota','Colaborador retirado da rota'],uncancelp:['Rota','Colaborador reintegrado'],swapreal:['Ajuste','Substituição de colaborador'],delr:['Rota','Rota excluída'],delp:['Rota','Colaborador removido da rota'],saver:['Rota','Rota salva']};
+  const actionLabels={addp:['Rota','Colaborador adicionado'],disc:['Rota','Rascunho descartado'],tudo:['Prestação','Prestação de contas realizada'],aj:['Ajuste','Ajuste de rota iniciado'],noaj:['Prestação','Prestação de contas realizada'],reabrir:['Prestação','Prestação reaberta'],cancelr:['Rota','Rota cancelada'],uncancelr:['Rota','Rota reativada'],cancelp:['Rota','Colaborador retirado da rota'],uncancelp:['Rota','Colaborador reintegrado'],swapreal:['Ajuste','Substituição de colaborador'],delr:['Rota','Rota excluída'],delp:['Rota','Colaborador removido da rota'],saver:['Rota','Rota salva']};
   if(t.a==='open'){S.open=r.id}else if(t.a==='back'){S.open=null}else if(t.a==='addp'){addPessoa(r,t.p)}
    else if(t.a==='addunplanned'){
      const sel=$('add-unplanned-'+r.id),nome=sel?.value;
@@ -741,8 +784,30 @@ document.addEventListener('click',e=>{const b=e.target.closest('.top nav button'
 $('copysub').onclick=async()=>{try{await navigator.clipboard.writeText($('esub').value)}catch(e){$('esub').select();document.execCommand('copy')} $('cms').textContent='Assunto copiado.';setTimeout(()=>$('cms').textContent='',2500)};
 $('copy').onclick=async()=>{
   registrarHistorico('Prestação','E-mail copiado',$('esub').value);save();
-  try{await navigator.clipboard.writeText($('eb').value)}catch(e){$('eb').select();document.execCommand('copy')}
-  $('cm').textContent='E-mail copiado.';setTimeout(()=>$('cm').textContent='',2500);
+  try{
+    let html=$('emailPreview').innerHTML,plain=$('eb').value;
+    // Inline styles travel with the copied HTML, even when pasted into another mail client.
+    html=html.replace(/class="mail-title"/g,'style="font:700 18px Arial,sans-serif;color:#b5121b;margin:0 0 14px"')
+      .replace(/class="mail-table"/g,'style="width:100%;border-collapse:collapse;margin:16px 0;font:13px Arial,sans-serif"')
+      .replace(/<th>/g,'<th style="background:#f1f2f4;color:#343a40;text-align:left;font-size:12px;padding:11px 10px;border:1px solid #e1e4e8">')
+      .replace(/<td>/g,'<td style="padding:11px 10px;border:1px solid #e1e4e8;color:#30343a;font-size:13px">')
+      .replace(/class="money"/g,'style="text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding:11px 10px;border:1px solid #e1e4e8"')
+      .replace(/class="total"/g,'style="background:#f7f7f8;font-weight:700"')
+      .replace(/class="mail-return"/g,'style="font-weight:700;color:#a51d25"')
+      .replace(/class="mail-ok"/g,'style="font-weight:600;color:#287344"');
+    html='<html><body style="font:14px/1.55 Arial,sans-serif;color:#252525">'+html+'</body></html>';
+    if(navigator.clipboard&&window.ClipboardItem){
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html':new Blob([html],{type:'text/html'}),
+        'text/plain':new Blob([plain],{type:'text/plain'})
+      })]);
+    }else await navigator.clipboard.writeText(plain);
+    $('cm').textContent='E-mail formatado copiado. Cole diretamente no corpo da mensagem.';
+  }catch(e){
+    $('eb').focus();$('eb').select();document.execCommand('copy');
+    $('cm').textContent='Versão em texto simples copiada.';
+  }
+  setTimeout(()=>$('cm').textContent='',3500);
 };
 const RA=()=>S.rotas.filter(r=>(r.data||'').slice(0,7)===S.mes).sort((a,b)=>a.data.localeCompare(b.data));const RM=()=>RA().filter(r=>!r.draft);const lanc=(r,p)=>r.cancelada||p.cancelada||p.alimR!=='';
 const MN=()=>new Date(S.mes+'-15T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
